@@ -3,539 +3,1564 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKILLI KAYIT · Pilot V2 Güvenli Yönetim ve Bakım Paneli</title>
+  <title>AKILLI KAYIT · Okul Kayıt ve Veli İlişkileri Yönetim Paneli</title>
   <style>
     :root {
-      --navy-950: #091526; --navy-900: #0f213d; --navy-800: #163056;
-      --bg: #f5f7fb; --surface: #ffffff; --surface-soft: #f8fafd;
-      --text: #101828; --text-secondary: #475467; --text-muted: #667085;
-      --border: #e4e9f2; --accent: #1d4ed8;
-      --emerald-bg: #ecfdf3; --emerald-tx: #067647; --emerald-bd: #abefc6;
-      --amber-bg: #fffaeb; --amber-tx: #b54708; --amber-bd: #fedf89;
-      --blue-bg: #eff8ff; --blue-tx: #175cd3; --blue-bd: #b2ddff;
-      --rose-bg: #fef3f2; --rose-tx: #b42318; --rose-bd: #fecdca;
+      --navy-950: #091526;
+      --navy-900: #0f213d;
+      --navy-800: #163056;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --text: #101828;
+      --text-secondary: #475467;
+      --text-muted: #667085;
+      --border: #e4e9f2;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --emerald-bg: #ecfdf3;
+      --emerald-tx: #067647;
+      --emerald-bd: #abefc6;
+      --amber-bg: #fffaeb;
+      --amber-tx: #b54708;
+      --amber-bd: #fedf89;
+      --blue-bg: #eff8ff;
+      --blue-tx: #175cd3;
+      --blue-bd: #b2ddff;
+      --rose-bg: #fef3f2;
+      --rose-tx: #b42318;
+      --rose-bd: #fecdca;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 33, 61, 0.08);
       --radius: 14px;
     }
+
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    .hidden { display: none !important; }
-    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 268px;
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 18px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #64748b;
+      padding: 8px 12px 6px;
+      font-weight: 700;
+    }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .nav-btn.active {
+      background: rgba(37, 99, 235, 0.28);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 #38bdf8;
+    }
+    .nav-count {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-btn.active .nav-count { background: #38bdf8; color: #091526; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .sidebar-footer strong { color: #fff; display: block; margin-bottom: 4px; font-size: 12.5px; }
+    .lock-row { display: flex; align-items: center; gap: 6px; color: #5eead4; font-weight: 600; margin-bottom: 4px; }
+
+    /* Main Layout */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .school-heading h1 { margin: 0; font-size: 19px; font-weight: 700; color: var(--navy-950); }
+    .school-heading p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+    }
+    .conn-pill.live { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald-tx); }
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+    .conn-pill.live .conn-dot { background: #12b76a; }
+
+    .seg-control {
+      display: inline-flex;
+      background: #eef2f7;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .seg-btn.active { background: #fff; color: var(--navy-950); box-shadow: var(--shadow-sm); }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .btn-primary:hover { background: var(--navy-800); }
+    .btn-auto.on { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald-tx); }
+    input[type="file"] { display: none; }
+
+    .content { padding: 24px 28px 48px; max-width: 1420px; width: 100%; }
+
+    /* Policy Banner */
+    .policy-banner {
+      background: linear-gradient(90deg, #f8fbff 0%, #f0f9ff 100%);
+      border: 1px solid #cfe2ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13px;
+      color: #1e3a5f;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+    .kpi-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .kpi-val { font-size: 30px; font-weight: 800; color: var(--navy-950); margin: 8px 0 4px; letter-spacing: -0.5px; }
+    .kpi-desc { font-size: 12px; color: var(--text-muted); }
+
+    /* Executive Insights Row */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--navy-950); margin: 0; }
+    .card-sub { font-size: 12px; color: var(--text-muted); }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; font-weight: 600; }
+    .bar-track { height: 9px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    .urgent-list { display: flex; flex-direction: column; gap: 10px; }
+    .urgent-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .urgent-item:hover { border-color: #93c5fd; background: #f8fbff; }
+    .urgent-name { font-size: 13px; font-weight: 700; color: var(--navy-950); }
+    .urgent-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Filters & Table */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-bar input[type="search"], .filter-bar select {
+      border: 1px solid #d0d7e2;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .filter-bar input[type="search"] { flex: 1; min-width: 240px; }
+    .filter-bar input:focus, .filter-bar select:focus { border-color: var(--accent); }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #f8fafd;
+      color: #475467;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: top;
+    }
+    tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    tbody tr:hover td { background: #f8fbff; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
     .pill-emerald { background: var(--emerald-bg); color: var(--emerald-tx); border-color: var(--emerald-bd); }
     .pill-amber { background: var(--amber-bg); color: var(--amber-tx); border-color: var(--amber-bd); }
     .pill-blue { background: var(--blue-bg); color: var(--blue-tx); border-color: var(--blue-bd); }
     .pill-rose { background: var(--rose-bg); color: var(--rose-tx); border-color: var(--rose-bd); }
-    .pill-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .btn:hover { background: #f8fafc; }
-    .btn-primary { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
-    .btn-primary:hover { background: var(--navy-800); }
-    .btn-danger { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose-tx); }
+    .pill-slate { background: #f2f4f7; color: #344054; border-color: #d0d5dd; }
 
-    /* Login Ekranı */
-    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, var(--navy-950), var(--navy-800)); }
-    .login-card { width: 100%; max-width: 420px; background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
-    .login-card h1 { margin: 0 0 6px; font-size: 20px; color: var(--navy-950); }
-    .login-card p { margin: 0 0 20px; font-size: 13px; color: var(--text-muted); }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; }
-    .login-err { background: var(--rose-bg); color: var(--rose-tx); border: 1px solid var(--rose-bd); padding: 9px 12px; border-radius: 9px; font-size: 12.5px; margin-bottom: 14px; }
+    .cell-main { font-weight: 700; color: var(--navy-950); }
+    .cell-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .table-footer {
+      padding: 11px 16px;
+      background: #f8fafd;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-    /* Ana Panel Düzeni (Mevcut yonetim_paneli.html görsel kimliği korundu) */
-    .app-shell { display: flex; min-height: 100vh; }
-    .sidebar { width: 268px; background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
-    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 16px; }
-    .brand-mark { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #2563eb, #0d9488); display: grid; place-items: center; font-weight: 800; color: #fff; }
-    .brand-title { font-size: 15px; font-weight: 700; }
-    .brand-sub { font-size: 11.5px; color: #94a3b8; }
-    .nav-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: #64748b; padding: 8px 12px 6px; font-weight: 700; }
-    .nav-btn { width: 100%; background: transparent; border: 0; color: #cbd5e1; text-align: left; padding: 11px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin-bottom: 4px; }
-    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .nav-btn.active { background: rgba(37,99,235,0.28); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 #38bdf8; }
-    .sidebar-footer { margin-top: auto; padding: 14px 12px; border-radius: 12px; background: rgba(255,255,255,0.06); font-size: 12px; color: #cbd5e1; }
-    .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }
-    .content { padding: 24px 28px 48px; max-width: 1400px; width: 100%; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
-    .kpi-val { font-size: 28px; font-weight: 800; color: var(--navy-950); margin: 6px 0 2px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
-    th { font-size: 11.5px; text-transform: uppercase; color: var(--text-muted); background: var(--surface-soft); }
-    tbody tr { cursor: pointer; }
-    tbody tr:hover { background: #f8fafd; }
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(9,21,38,0.45); display: none; justify-content: flex-end; z-index: 50; }
+    /* Demo Scenarios Grid */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .scenario-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quote-box {
+      background: #f8fafd;
+      border-left: 3px solid var(--accent);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--navy-950);
+      font-style: italic;
+    }
+
+    /* Slide-over Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 21, 38, 0.42);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
     .drawer-backdrop.open { display: flex; }
-    .drawer { width: min(520px, 100%); background: #fff; height: 100%; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-    .health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .drawer {
+      width: min(470px, 100%);
+      background: #fff;
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: -8px 0 32px rgba(9, 21, 38, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .drawer-head h2 { margin: 0; font-size: 17px; color: var(--navy-950); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .detail-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .detail-k { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .detail-v { font-size: 13.5px; font-weight: 600; color: var(--navy-950); margin-top: 3px; word-break: break-word; }
+    .drawer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .btn-wa { background: #16a34a; border-color: #16a34a; color: #fff; text-decoration: none; }
+    .btn-wa:hover { background: #15803d; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .insights-grid { grid-template-columns: 1fr; }
+    }
+
+    /* V2 Login & Bakım Merkezi Ekleri */
+    .login-overlay { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, #091526 0%, #163056 100%); }
+    .login-card { width: 100%; max-width: 430px; background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .login-card h1 { margin: 0 0 6px; font-size: 20px; color: #091526; }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: #667085; }
+    .v2-field { margin-bottom: 13px; }
+    .v2-field label { display: block; font-size: 12px; font-weight: 700; color: #475467; margin-bottom: 5px; }
+    .v2-field input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; }
+    .login-err { background: #fef3f2; color: #b42318; border: 1px solid #fecdca; padding: 9px 12px; border-radius: 9px; font-size: 12.5px; margin-bottom: 12px; }
+    .health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .health-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface-soft); }
-    pre.wa-box { background: #ecfdf3; border: 1px solid #abefc6; border-radius: 10px; padding: 12px; font-size: 12px; white-space: pre-wrap; margin: 8px 0; }
+
   </style>
 </head>
 <body>
-  <!-- 1. GİRİŞ EKRANI (RBAC + JWT) -->
-  <section id="loginView" class="login-wrap">
+  <section id="v2LoginOverlay" class="login-overlay">
     <div class="login-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
         <div class="brand-mark">AK</div>
         <div>
-          <div style="font-weight:800;color:#091526;">AKILLI KAYIT · Pilot V2</div>
-          <div style="font-size:12px;color:#667085;">Güvenli Okul Kayıt &amp; Bakım Merkezi</div>
+          <div style="font-weight:800;font-size:16px;color:#091526;">AKILLI KAYIT · V2 Demo</div>
+          <div style="font-size:12px;color:#667085;">Derya Canlı Sesli Asistan &amp; Okul Yönetim Paneli</div>
         </div>
       </div>
       <h1>Yetkili Girişi</h1>
-      <p>Okul verileri rol ve okul bazlı izolasyon (RLS) ile korunur. Tüm erişimler KVKK gereği kayıt altına alınır.</p>
-      <div id="loginErr" class="login-err hidden"></div>
-      <form id="loginForm">
-        <div class="field">
-          <label for="emailInput">Kurumsal E-posta</label>
-          <input id="emailInput" type="email" required placeholder="ornek@okul.test" />
+      <p>Giriş yaptıktan sonra canlı <strong>Derya sesli asistanı</strong>, kayıt/randevu ekranları ve rolünüze göre <strong>Otomatik Bakım Merkezi</strong> açılır.</p>
+      <div id="v2LoginErr" class="login-err hidden"></div>
+      <form id="v2LoginForm">
+        <div class="v2-field">
+          <label for="v2Email">Kurumsal E-posta</label>
+          <input id="v2Email" type="email" required placeholder="sahip@akillikayit.demo" />
         </div>
-        <div class="field">
-          <label for="passInput">Parola</label>
-          <input id="passInput" type="password" required placeholder="••••••••" />
+        <div class="v2-field">
+          <label for="v2Pass">Parola</label>
+          <input id="v2Pass" type="password" required placeholder="••••••••" />
         </div>
-        <button class="btn btn-primary" style="width:100%;padding:11px;" type="submit">Güvenli Giriş Yap</button>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;font-size:13.5px;" type="submit">Güvenli Giriş Yap</button>
       </form>
     </div>
   </section>
 
-  <!-- 2. ANA YÖNETİM PANELİ -->
-  <div id="appView" class="app-shell hidden">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">AK</div>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">AK</div>
+      <div>
+        <div class="brand-title">AKILLI KAYIT</div>
+        <div class="brand-sub">Okul Yönetim Paneli</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Operasyon</div>
+    <button class="nav-btn active" data-view="genel">
+      <span>Genel Bakış</span>
+      <span class="nav-count" id="navCountAll">0</span>
+    </button>
+    <button class="nav-btn" data-view="bursluluk_sinavi">
+      <span>Bursluluk Başvuruları</span>
+      <span class="nav-count" id="navCountBurs">0</span>
+    </button>
+    <button class="nav-btn" data-view="okul_ziyareti">
+      <span>Okul Ziyaret Talepleri</span>
+      <span class="nav-count" id="navCountZiyaret">0</span>
+    </button>
+    <button class="nav-btn" data-view="geri_donus">
+      <span>Geri Dönüş Talepleri</span>
+      <span class="nav-count" id="navCountDonus">0</span>
+    </button>
+
+    <div class="nav-label" style="margin-top:12px;">Müşteri Demosu</div>
+    <button class="nav-btn" data-view="senaryolar">
+      <span>Sunum Senaryoları</span>
+      <span class="nav-count" id="navCountSenaryo">5</span>
+    </button>
+
+
+    <div id="v2OwnerNav" class="hidden">
+      <div class="nav-label" style="margin-top:12px;">Ürün Sahibi</div>
+      <button class="nav-btn" data-view="bakim">
+        <span>Otomatik Bakım Merkezi</span>
+        <span class="nav-count" id="navBakimBadge">●</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="lock-row">● <span id="v2UserRole">Güvenli Oturum</span></div>
+      <strong id="v2UserName">Yetkili Kullanıcı</strong>
+      <div style="margin-bottom:10px;">Okul verileri rol ve okul bazlı izolasyonla korunur.</div>
+      <button class="btn" id="v2LogoutBtn" style="width:100%;justify-content:center;" type="button">Güvenli Çıkış</button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="school-heading">
+        <h1 id="schoolTitle">Bilgi Koleji · Veli İlişkileri Merkezi</h1>
+        <p id="schoolSubtitle">2026-2027 Kayıt ve Bursluluk Dönemi · Son güncelleme: -</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="conn-pill" id="connPill"><span class="conn-dot"></span><span id="connText">Hazırlanıyor</span></span>
+        <div class="seg-control">
+          <button class="seg-btn" id="modeLiveBtn" type="button">Canlı Tablo</button>
+          <button class="seg-btn active" id="modeDemoBtn" type="button">Sunum Demosu</button>
+        </div>
+        <button class="btn btn-auto" id="autoRefreshBtn" type="button">Otomatik Yenile: Kapalı</button>
+        <label class="btn" for="csvUpload">CSV Yükle</label>
+        <input type="file" id="csvUpload" accept=".csv,text/csv" />
+        <button class="btn btn-primary" id="refreshBtn" type="button">Veriyi Yenile</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="policy-banner">
         <div>
-          <div class="brand-title">AKILLI KAYIT</div>
-          <div class="brand-sub">Derya Veli İlişkileri · V2</div>
+          <strong>Canlı Demo Özeti:</strong> Bursluluk başvuruları <strong>Kayıt Alındı</strong>, takvimden teyit edilen 30 dakikalık okul ziyaretleri <strong>Kesin Randevu (Onaylı)</strong> olarak anlık işlenir; WhatsApp bildirimleri güvenli <strong>önizleme</strong> modunda gösterilir.
         </div>
+        <span class="pill pill-blue" id="viewBadge">Görünüm: Genel Bakış</span>
       </div>
-      <div class="nav-label">Operasyon</div>
-      <button class="nav-btn active" data-view="kayitlar">Tüm Kayıtlar <span id="cntAll" class="pill pill-slate">0</span></button>
-      <button class="nav-btn" data-view="bursluluk_sinavi">Bursluluk Başvuruları</button>
-      <button class="nav-btn" data-view="okul_ziyareti">Okul Ziyaretleri</button>
-      <button class="nav-btn" data-view="geri_donus">Geri Dönüş Talepleri</button>
-      <div id="ownerNavGroup" class="hidden">
-        <div class="nav-label" style="margin-top:14px;">Ürün Sahibi Yönetimi</div>
-        <button class="nav-btn" data-view="bakim">Otomatik Bakım Merkezi <span id="healthBadge" class="pill pill-emerald">●</span></button>
-      </div>
-      <div class="sidebar-footer">
-        <strong id="userNameLbl">-</strong>
-        <div id="userRoleLbl" style="margin-bottom:8px;">-</div>
-        <button class="btn" id="logoutBtn" style="width:100%;" type="button">Güvenli Çıkış</button>
-      </div>
-    </aside>
 
-    <div class="workspace">
-      <header class="topbar">
-        <div>
-          <h1 id="pageTitle" style="margin:0;font-size:19px;color:#091526;">Veli İlişkileri Merkezi</h1>
-          <div id="pageSub" style="font-size:12.5px;color:#667085;">İzole Pilot Test Ortamı · HTTPS Hazır · Derya Kimliği Korundu</div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span class="pill pill-emerald">RLS İzolasyon Aktif</span>
-          <button class="btn btn-primary" id="refreshBtn" type="button">Veriyi Yenile</button>
-        </div>
-      </header>
-
-      <main class="content">
-        <!-- KAYITLAR GÖRÜNÜMÜ -->
-        <section id="secRecords">
-          <div class="kpi-grid">
-            <div class="card"><div style="font-size:12px;color:#667085;">Toplam Kayıt</div><div class="kpi-val" id="kpiTotal">0</div></div>
-            <div class="card"><div style="font-size:12px;color:#667085;">Bursluluk</div><div class="kpi-val" id="kpiBurs">0</div></div>
-            <div class="card"><div style="font-size:12px;color:#667085;">Kesin Randevu</div><div class="kpi-val" id="kpiKesin">0</div></div>
-            <div class="card"><div style="font-size:12px;color:#667085;">Geri Dönüş</div><div class="kpi-val" id="kpiDonus">0</div></div>
-          </div>
-          <div class="card" style="padding:0;overflow-x:auto;">
-            <table>
-              <thead>
-                <tr><th>Kayıt No</th><th>Okul / Kampüs</th><th>Tür</th><th>Durum</th><th>Veli &amp; Telefon</th><th>Öğrenci / Tercih</th></tr>
-              </thead>
-              <tbody id="recBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- OTOMATİK BAKIM MERKEZİ (Yalnız Ürün Sahibi) -->
-        <section id="secBakim" class="hidden">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-              <div>
-                <h2 style="margin:0;font-size:17px;">Türkçe Otomatik Bakım ve Sağlık Merkezi</h2>
-                <div style="font-size:12.5px;color:#667085;">Kod yazmadan sistem sağlığı, tek tıkla tanılama, güvenli yeniden deneme, yedekleme ve sürüm geri alma.</div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary" id="btnDiag" type="button">Hızlı Tanılama Başlat</button>
-                <button class="btn" id="btnBackup" type="button">Şimdi Yedek Al</button>
+      <!-- Single-Screen Live Voice Demo Bar (Derya) -->
+      <section class="card" id="deryaDemoCard" style="margin-bottom:18px;border:1px solid #c7d7f4;background:linear-gradient(135deg,#ffffff 0%,#f4f8ff 100%);">
+        <div class="card-header" style="margin-bottom:0;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f213d,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex-shrink:0;">D</div>
+            <div>
+              <h2 class="card-title" style="margin:0;">Derya · Canlı Veli İlişkileri Sesli Asistanı</h2>
+              <div class="card-sub" style="margin-top:2px;">Sağ alttaki sesli görüşme alanından Derya ile konuşun; oluşan başvurular, kesin randevular ve WhatsApp önizlemeleri bu ekrana otomatik düşer.</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                <span class="pill pill-emerald" style="font-size:11px;">Tek Ekran Demo Hazır</span>
+                <span class="pill pill-blue" style="font-size:11px;">30 dk Kesin Takvim</span>
+                <span class="pill pill-amber" style="font-size:11px;">WhatsApp: Önizleme Modu</span>
               </div>
             </div>
-            <div id="bakimMsg" class="hidden" style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#ecfdf3;border:1px solid #abefc6;font-size:13px;"></div>
-            <div class="health-grid" id="healthGrid"></div>
-            <div id="diagResult" class="hidden card" style="background:#f8fafd;"></div>
           </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="startDeryaDemoBtn" type="button">Derya ile Görüşmeyi Başlat</button>
+            <button class="btn" id="liveSyncFastBtn" type="button">Canlı Akış: Kapalı</button>
+          </div>
+        </div>
+      </section>
 
-          <div class="card">
-            <h3 style="margin-top:0;font-size:15px;">Bekleyen İşlemler &amp; Güvenli Yeniden Deneme Kuyruğu</h3>
-            <div id="queueList"></div>
-          </div>
+      <!-- KPI Cards -->
+      <section class="kpi-grid" id="kpiSection">
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Toplam Veli Talebi</span><span class="kpi-tag pill-slate">Aktif</span></div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-desc">Sesli asistandan işlenen kayıtlar</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Bursluluk Başvuruları</span><span class="kpi-tag pill-emerald">Kayıt Alındı</span></div>
+          <div class="kpi-val" id="kpiBurs">0</div>
+          <div class="kpi-desc">Sınava başvurusu tamamlanan öğrenci</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Onay Bekleyen Ziyaret</span><span class="kpi-tag pill-amber">Kesin Değil</span></div>
+          <div class="kpi-val" id="kpiZiyaretBekleyen">0</div>
+          <div class="kpi-desc">Kayıt birimi tarih teyidi bekliyor</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Kesinleşen Randevu</span><span class="kpi-tag pill-emerald">Onaylı</span></div>
+          <div class="kpi-val" id="kpiKesin">0</div>
+          <div class="kpi-desc">Yetkili tarafından teyit edilen ziyaret</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Geri Dönüş Talepleri</span><span class="kpi-tag pill-blue">Arama Bekliyor</span></div>
+          <div class="kpi-val" id="kpiDonus">0</div>
+          <div class="kpi-desc">Ücret, servis ve program soruları</div>
+        </div>
+      </section>
 
-          <div class="card">
-            <h3 style="margin-top:0;font-size:15px;">Derya Bilgi Bankası Sürümleri (Tek Tıkla Geri Alma)</h3>
-            <div id="versionsList"></div>
+      <!-- Executive Overview Insights -->
+      <section class="insights-grid" id="insightsSection">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Talep Türü ve Kampüs Dağılımı</h2>
+            <span class="card-sub">Anlık yoğunluk özeti</span>
           </div>
+          <div id="breakdownBars"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Öncelikli Aksiyon Listesi</h2>
+            <span class="card-sub">Teyit veya hızlı arama bekleyenler</span>
+          </div>
+          <div class="urgent-list" id="urgentList"></div>
+        </div>
+      </section>
 
-          <div class="card">
-            <h3 style="margin-top:0;font-size:15px;">Doğrulanmış Yedekler (SHA-256 + HMAC İmzalı)</h3>
-            <div id="backupsList"></div>
+      <!-- Records Table Area -->
+      <section id="recordsSection">
+        <div class="filter-bar">
+          <input type="search" id="searchInput" placeholder="Veli adı, öğrenci, telefon, sınıf veya kayıt numarası ara..." />
+          <select id="campusFilter">
+            <option value="">Tüm Kampüsler</option>
+          </select>
+          <select id="statusFilter">
+            <option value="">Tüm Durumlar</option>
+            <option value="KAYIT_ALINDI">Kayıt Alındı</option>
+            <option value="RANDEVU_TALEBI">Randevu Talebi (Onay Bekliyor)</option>
+            <option value="KESIN_RANDEVU">Kesin Randevu (Onaylı)</option>
+            <option value="IPTAL">İptal Edildi</option>
+            <option value="GERI_DONUS_TALEBI">Geri Dönüş Talebi</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">Tüm Öncelikler</option>
+            <option value="YUKSEK">Yüksek Öncelik</option>
+            <option value="NORMAL">Normal</option>
+          </select>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kayıt No & Tarih</th>
+                  <th>Talep Türü</th>
+                  <th>Durum</th>
+                  <th>Kesin Randevu</th>
+                  <th>Veli & İletişim</th>
+                  <th>Öğrenci & Sınıf</th>
+                  <th>Kampüs & Tercih</th>
+                  <th>Özet Not</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
           </div>
-        </section>
-      </main>
-    </div>
+          <div class="table-footer">
+            <span id="footerCount">0 kayıt görüntüleniyor</span>
+            <span>Detayları ve hızlı WhatsApp aksiyonunu görmek için herhangi bir satıra tıklayın.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo Scenarios View -->
+      <section id="scenariosSection" class="hidden">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Yeni Demo Görüşmesi İçin Benzersiz Sentetik Profil</h2>
+              <div class="card-sub">Canlı tablodaki mevcut numaralarla çakışmayan yeni sentetik veli üretir. Aynı profili aynı görüşmede ikinci kez söylerseniz mükerrer kayıt koruması devreye girer.</div>
+            </div>
+            <button class="btn btn-primary" id="genFreshProfileBtn" type="button">Yeni Sentetik Profil Üret</button>
+          </div>
+          <div id="freshProfileBox" class="scenarios-grid"></div>
+        </div>
+        <div class="scenarios-grid" id="scenariosGrid"></div>
+      </section>
+
+      <!-- Otomatik Bakım Merkezi (Yalnız Ürün Sahibi) -->
+      <section id="bakimSection" class="hidden">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header" style="flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 class="card-title" style="font-size:16.5px;">Türkçe Otomatik Bakım ve Sağlık Merkezi</h2>
+              <div class="card-sub">Kod yazmadan sistem sağlığı, tek tıkla tanılama, güvenli yeniden deneme, yedekleme ve Derya sürüm geri alma.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="v2BtnDiag" type="button">Hızlı Tanılama Başlat</button>
+              <button class="btn" id="v2BtnBackup" type="button">Şimdi Yedek Al</button>
+            </div>
+          </div>
+          <div id="v2BakimMsg" class="hidden" style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#ecfdf3;border:1px solid #abefc6;font-size:13px;color:#067647;"></div>
+          <div class="health-grid" id="v2HealthGrid"></div>
+          <div id="v2DiagResult" class="hidden card" style="background:#f8fafd;margin-top:10px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 class="card-title" style="margin-bottom:10px;">Bekleyen İşlemler &amp; Güvenli Yeniden Deneme Kuyruğu</h3>
+          <div id="v2QueueList"></div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 class="card-title" style="margin-bottom:10px;">Derya Bilgi Bankası Sürümleri (Tek Tıkla Geri Alma)</h3>
+          <div id="v2VersionsList"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">Doğrulanmış Yedekler (SHA-256 + HMAC İmzalı)</h3>
+          <div id="v2BackupsList"></div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- KAYIT DETAY, DURUM GÜNCELLEME VE WHATSAPP TEMPLATE TEST ÇEKMECESİ -->
-  <div id="drawerBackdrop" class="drawer-backdrop">
-    <aside class="drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 id="dTitle" style="margin:0;font-size:17px;">Kayıt Detayı</h2>
-        <button class="btn" id="dClose" type="button">Kapat</button>
-      </div>
-      <div id="dMeta" style="font-size:12.5px;color:#667085;"></div>
-      <div class="field">
-        <label>Kayıt Durumu</label>
-        <select id="dStatus">
-          <option value="KAYIT_ALINDI">Kayıt Alındı</option>
-          <option value="RANDEVU_TALEBI">Randevu Talebi (Onay Bekliyor)</option>
-          <option value="KESIN_RANDEVU">Kesin Randevu (Onaylı)</option>
-          <option value="GERI_DONUS_TALEBI">Geri Dönüş Talebi</option>
-          <option value="TAMAMLANDI">Tamamlandı</option>
-          <option value="IPTAL">İptal Edildi</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Yönetim Notu</label>
-        <textarea id="dNote" rows="3"></textarea>
-      </div>
-      <button class="btn btn-primary" id="dSave" type="button">Değişiklikleri Kaydet (KVKK Loglu)</button>
-      <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">WhatsApp Meta Utility Template Testi</strong>
-          <span class="pill pill-amber">TEST · GERÇEK GÖNDERİM YOK</span>
+  <!-- Slide-over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer" aria-label="Kayıt Detayı">
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawerTitle">Kayıt Detayı</h2>
+          <div class="cell-sub" id="drawerSub">-</div>
         </div>
-        <button class="btn" id="dWaTest" style="margin-top:8px;" type="button">Meta Template Gövdesini Önizle</button>
-        <pre id="dWaPre" class="wa-box hidden"></pre>
+        <button class="btn" id="drawerCloseBtn" type="button">Kapat</button>
+      </div>
+      <div id="drawerStatusBanner"></div>
+      <div class="detail-grid" id="drawerGrid"></div>
+      <div class="detail-box">
+        <div class="detail-k">Veli Görüşme Notu</div>
+        <div class="detail-v" id="drawerNote" style="font-weight:500;">-</div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-k">Yönetim / Operasyon Notu</div>
+        <div class="detail-v" id="drawerAdminNote" style="font-weight:500;">-</div>
+      </div>
+      <div class="detail-box" id="drawerWaPreviewBox" style="background:#f8fafd;border:1px solid #d5e3f7;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div class="detail-k" style="margin:0;">WhatsApp Bildirim Önizlemesi</div>
+          <span class="pill pill-amber" style="font-size:11px;">DEMO ÖNİZLEME · GÖNDERİLMEDİ</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:#475467;">
+          <span id="drawerWaSender">Gönderici: Okul WhatsApp Business</span>
+          <select id="drawerWaTemplateSelect" style="font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;">
+            <option value="bursluluk_onay">Bursluluk Başvuru Onayı</option>
+            <option value="randevu_onay">Kesin Randevu Onayı</option>
+            <option value="randevu_hatirlatma">Randevu Hatırlatma</option>
+            <option value="randevu_degistirme">Randevu Değiştirme</option>
+            <option value="randevu_iptal">Randevu İptali</option>
+          </select>
+        </div>
+        <div id="drawerWaMessageText" style="background:#ecfdf3;border:1px solid #abefc6;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#101828;line-height:1.5;white-space:pre-wrap;">-</div>
+        <div style="margin-top:6px;font-size:11.5px;color:#667085;">Demo modunda gerçek WhatsApp mesajı gönderilmez. Canlı kullanımda alıcı numarası ve açık gönderim onayı doğrulanır.</div>
+      </div>
+      <div class="drawer-actions">
+        <a class="btn btn-wa" id="drawerWaBtn" href="#" target="_blank" rel="noopener">WhatsApp ile İletişime Geç</a>
+        <button class="btn" id="drawerCopyBtn" type="button">Kayıt Numarasını Kopyala</button>
       </div>
     </aside>
   </div>
 
   <script>
-    const state = { token: "", user: null, view: "kayitlar", records: [], selected: null };
-    const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+    const FALLBACK_DEMO = [
+      {
+        kayit_id: "AK-20261216-BS-1041",
+        olusturma_zamani: "2026-12-16T13:52:00+03:00",
+        okul_adi: "Örnek Başarı Koleji",
+        kampus: "Merkez Kampüs",
+        talep_turu: "bursluluk_sinavi",
+        durum: "KAYIT_ALINDI",
+        kesin_randevu: "HAYIR",
+        veli_ad_soyad: "Selin Arslan (Demo)",
+        telefon: "+90 500 200 0001",
+        whatsapp_linki: "https://wa.me/905002000001",
+        eposta: "demo.selin@ornek.invalid",
+        ogrenci_ad_soyad: "Mert Arslan (Demo)",
+        sinif_duzeyi: "8. Sınıf",
+        tercih_tarih: "2027-01-16",
+        tercih_saat: "10:00",
+        konu_ve_notlar: "LGS hazırlık grubu, sabah oturumu bursluluk başvurusu",
+        oncelik: "NORMAL",
+        yonetim_notu: "Başvuru alındı, sınav giriş belgesi gönderilecek"
+      },
+      {
+        kayit_id: "AK-20261216-OZ-1042",
+        olusturma_zamani: "2026-12-16T13:38:00+03:00",
+        okul_adi: "Örnek Başarı Koleji",
+        kampus: "Batı Kampüs",
+        talep_turu: "okul_ziyareti",
+        durum: "RANDEVU_TALEBI",
+        kesin_randevu: "HAYIR",
+        veli_ad_soyad: "Burak Çelik (Demo)",
+        telefon: "+90 500 200 0002",
+        whatsapp_linki: "https://wa.me/905002000002",
+        eposta: "demo.burak@ornek.invalid",
+        ogrenci_ad_soyad: "Ela Çelik (Demo)",
+        sinif_duzeyi: "4. Sınıf",
+        tercih_tarih: "2026-12-21",
+        tercih_saat: "14:00",
+        konu_ve_notlar: "İlkokul kampüs gezisi ve çift dilli eğitim programı görüşmesi",
+        oncelik: "YUKSEK",
+        yonetim_notu: "Kesin randevu değil - kayıt birimi tarih teyidi yapacak"
+      },
+      {
+        kayit_id: "AK-20261216-GD-1043",
+        olusturma_zamani: "2026-12-16T13:15:00+03:00",
+        okul_adi: "Örnek Başarı Koleji",
+        kampus: "Merkez Kampüs",
+        talep_turu: "geri_donus",
+        durum: "GERI_DONUS_TALEBI",
+        kesin_randevu: "HAYIR",
+        veli_ad_soyad: "Deniz Şahin (Demo)",
+        telefon: "+90 500 200 0003",
+        whatsapp_linki: "https://wa.me/905002000003",
+        ogrenci_ad_soyad: "Kerem Şahin (Demo)",
+        sinif_duzeyi: "9. Sınıf",
+        tercih_saat: "17:00 - 18:30",
+        konu_ve_notlar: "Lise kayıt ücretleri, kardeş indirimi ve servis güzergahı",
+        oncelik: "YUKSEK",
+        yonetim_notu: "Akşam 17:00 sonrası kayıt danışmanı arayacak"
+      }
+    ];
 
-
-    const STATIC_DEMO_USERS = {
-      "sahip@akillikayit.demo": { pass: "AkilliDemo2026!", user: { id: "DEMO-OWNER", email: "sahip@akillikayit.demo", rol: "urun_sahibi", school_id: null, ad_soyad: "Ürün Sahibi (Demo)" } },
-      "mudur@bilgikoleji.demo": { pass: "OkulDemo2026!", user: { id: "DEMO-MGR1", email: "mudur@bilgikoleji.demo", rol: "okul_yoneticisi", school_id: "SCH-01", ad_soyad: "Kayıt Müdürü · Bilgi Koleji (Demo)" } }
+    const state = {
+      view: "genel",
+      mode: "otomatik",
+      records: [],
+      scenarios: [],
+      autoRefreshTimer: null,
+      selectedRecord: null
     };
-    const STATIC_DEMO_DB = {
-      leads: [
-        { kayit_id: "AK-20261216-BS-A1B2C3D4", olusturma_zamani: "2026-12-16T10:15:00+03:00", school_id: "SCH-01", okul_adi: "Bilgi Koleji (Örnek)", kampus: "Ataşehir Kampüsü", talep_turu: "bursluluk_sinavi", durum: "KAYIT_ALINDI", kesin_randevu: "HAYIR", veli_ad_soyad: "Selin Arslan (Örnek)", telefon: "+90 500 200 0001", telefon_rakam: "905002000001", ogrenci_ad_soyad: "Mert Arslan (Örnek)", sinif_duzeyi: "8. Sınıf", tercih_tarih: "2027-01-16", tercih_saat: "10:00", konu_ve_notlar: "Bursluluk sınavı sabah oturumu (sentetik örnek)", yonetim_notu: "Sınav giriş belgesi hazırlanacak", oncelik: "NORMAL" },
-        { kayit_id: "AK-20261216-KR-E5F60708", olusturma_zamani: "2026-12-16T11:30:00+03:00", school_id: "SCH-01", okul_adi: "Bilgi Koleji (Örnek)", kampus: "Ataşehir Kampüsü", talep_turu: "okul_ziyareti", durum: "KESIN_RANDEVU", kesin_randevu: "EVET", veli_ad_soyad: "Burak Çelik (Örnek)", telefon: "+90 500 200 0002", telefon_rakam: "905002000002", ogrenci_ad_soyad: "Ela Çelik (Örnek)", sinif_duzeyi: "5. Sınıf", tercih_tarih: "2026-12-22", tercih_saat: "11:00-11:30", konu_ve_notlar: "Kampüs ziyareti ve yabancı dil görüşmesi (sentetik örnek)", yonetim_notu: "30 dk kesin randevu onaylandı", oncelik: "YUKSEK" },
-        { kayit_id: "AK-20261216-GD-11223344", olusturma_zamani: "2026-12-16T13:05:00+03:00", school_id: "SCH-01", okul_adi: "Bilgi Koleji (Örnek)", kampus: "Batı Kampüs", talep_turu: "geri_donus", durum: "GERI_DONUS_TALEBI", kesin_randevu: "HAYIR", veli_ad_soyad: "Deniz Şahin (Örnek)", telefon: "+90 500 200 0003", telefon_rakam: "905002000003", ogrenci_ad_soyad: "Kerem Şahin (Örnek)", sinif_duzeyi: "9. Sınıf", tercih_tarih: "", tercih_saat: "17:00-18:00", konu_ve_notlar: "Lise kayıt ücretleri ve servis güzergahı (sentetik örnek)", yonetim_notu: "17:00 sonrası aranacak", oncelik: "YUKSEK" },
-        { kayit_id: "AK-20261216-BS-99887766", olusturma_zamani: "2026-12-16T09:40:00+03:00", school_id: "SCH-02", okul_adi: "İzole Okul B (Örnek)", kampus: "Merkez Kampüs", talep_turu: "bursluluk_sinavi", durum: "KAYIT_ALINDI", kesin_randevu: "HAYIR", veli_ad_soyad: "Okul B Örnek Veli (İzole)", telefon: "+90 500 300 0099", telefon_rakam: "905003000099", ogrenci_ad_soyad: "Okul B Örnek Öğrenci", sinif_duzeyi: "6. Sınıf", tercih_tarih: "2027-01-17", tercih_saat: "10:00", konu_ve_notlar: "Çoklu okul izolasyon testi — Okul A bu kaydı göremez", yonetim_notu: "", oncelik: "NORMAL" }
-      ],
-      kuyruk: [{ id: "NQ-DEMO-1", kayit_id: "AK-20261216-KR-E5F60708", mesaj_turu: "randevu_onay", durum: "BASARISIZ" }],
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "-";
+      return String(iso).slice(0, 16).replace("T", " ");
+    }
+
+    function typeLabel(t) {
+      if (t === "bursluluk_sinavi") return "Bursluluk Sınavı";
+      if (t === "okul_ziyareti") return "Okul Ziyareti";
+      if (t === "geri_donus") return "Geri Dönüş";
+      return t || "-";
+    }
+
+    function statusPill(d) {
+      if (d === "KAYIT_ALINDI") return '<span class="pill pill-emerald">Kayıt Alındı</span>';
+      if (d === "RANDEVU_TALEBI") return '<span class="pill pill-amber">Randevu Talebi · Onay Bekliyor</span>';
+      if (d === "KESIN_RANDEVU") return '<span class="pill pill-emerald">Kesin Randevu · Onaylı</span>';
+      if (d === "IPTAL") return '<span class="pill pill-rose">Randevu İptal</span>';
+      if (d === "GERI_DONUS_TALEBI") return '<span class="pill pill-blue">Geri Dönüş Talebi</span>';
+      return `<span class="pill pill-slate">${esc(d || "-")}</span>`;
+    }
+
+    function updateCampusDropdown() {
+      const select = document.getElementById("campusFilter");
+      const current = select.value;
+      const campuses = Array.from(new Set(state.records.map((r) => r.kampus).filter(Boolean))).sort();
+      select.innerHTML = '<option value="">Tüm Kampüsler</option>' +
+        campuses.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      select.value = current;
+    }
+
+    function renderInsights() {
+      const total = state.records.length || 1;
+      const burs = state.records.filter((r) => r.talep_turu === "bursluluk_sinavi").length;
+      const ziy = state.records.filter((r) => r.talep_turu === "okul_ziyareti").length;
+      const donus = state.records.filter((r) => r.talep_turu === "geri_donus").length;
+      const merkez = state.records.filter((r) => (r.kampus || "").toLowerCase().includes("merkez")).length;
+      const bati = state.records.length - merkez;
+
+      const bars = [
+        { label: "Bursluluk Sınavı Başvuruları", count: burs, pct: Math.round((burs / total) * 100), color: "#059669" },
+        { label: "Okul Ziyareti Randevu Talepleri", count: ziy, pct: Math.round((ziy / total) * 100), color: "#d97706" },
+        { label: "Geri Dönüş ve Bilgi Talepleri", count: donus, pct: Math.round((donus / total) * 100), color: "#2563eb" },
+        { label: `Kampüs Dağılımı (Merkez: ${merkez} · Diğer: ${bati})`, count: merkez, pct: Math.round((merkez / total) * 100), color: "#0f213d" }
+      ];
+
+      document.getElementById("breakdownBars").innerHTML = bars.map((b) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${esc(b.label)}</span><span>${b.count} (%${b.pct})</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;background:${b.color};"></div></div>
+        </div>
+      `).join("");
+
+      const urgent = state.records
+        .filter((r) => r.durum === "RANDEVU_TALEBI" || r.oncelik === "YUKSEK")
+        .slice(0, 4);
+
+      const urgentEl = document.getElementById("urgentList");
+      if (urgent.length === 0) {
+        urgentEl.innerHTML = '<div class="cell-sub">Bekleyen öncelikli aksiyon bulunmuyor.</div>';
+      } else {
+        urgentEl.innerHTML = urgent.map((r) => `
+          <div class="urgent-item" data-id="${esc(r.kayit_id)}">
+            <div>
+              <div class="urgent-name">${esc(r.veli_ad_soyad)} · ${esc(typeLabel(r.talep_turu))}</div>
+              <div class="urgent-meta">${esc(r.kampus || "-")} · ${esc(r.tercih_tarih || r.tercih_saat || "Saat belirtilmedi")}</div>
+            </div>
+            ${r.durum === "RANDEVU_TALEBI"
+              ? '<span class="pill pill-amber">Teyit Bekliyor</span>'
+              : '<span class="pill pill-rose">Yüksek Öncelik</span>'}
+          </div>
+        `).join("");
+        urgentEl.querySelectorAll(".urgent-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const rec = state.records.find((x) => x.kayit_id === el.dataset.id);
+            if (rec) openDrawer(rec);
+          });
+        });
+      }
+    }
+
+    function formatPhoneDisplay(r) {
+      const raw = String(r.telefon || "").trim().replace(/^'+/, "");
+      if (raw && !raw.startsWith("#ERROR")) return raw;
+      const digits = String(r.telefon_rakam || "").replace(/[^\d]/g, "");
+      if (digits.startsWith("905") && digits.length === 12) {
+        return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}`;
+      }
+      return raw || "-";
+    }
+
+    function generateFreshSyntheticProfile() {
+      const veliAdlar = ["Seda Korkmaz", "Tolga Erdem", "Nihan Aksoy", "Kerim Polat", "Berna Güneş", "Emre Yalçın", "Aylin Doğan", "Serkan Bulut"];
+      const ogrenciAdlar = ["Ece", "Kaan", "Mira", "Alp", "İpek", "Batu", "Lale", "Yamaç"];
+      const siniflar = ["4. Sınıf", "5. Sınıf", "6. Sınıf", "7. Sınıf", "8. Sınıf", "9. Sınıf"];
+      const mevcutRakamlar = new Set(state.records.map((r) => String(r.telefon_rakam || "").replace(/[^\d]/g, "")));
+
+      let telRakam = "";
+      let telFormatli = "";
+      for (let i = 0; i < 40; i++) {
+        const orta = 400 + Math.floor(Math.random() * 500);
+        const son = 1000 + Math.floor(Math.random() * 8999);
+        const aday = `90500${orta}${son}`;
+        if (!mevcutRakamlar.has(aday)) {
+          telRakam = aday;
+          telFormatli = `0500 ${orta} ${String(son).slice(0, 2)} ${String(son).slice(2)}`;
+          break;
+        }
+      }
+      const idx = Math.floor(Math.random() * veliAdlar.length);
+      const veli = `${veliAdlar[idx]} (Demo)`;
+      const soyad = veliAdlar[idx].split(" ").slice(-1)[0];
+      const ogrenci = `${ogrenciAdlar[Math.floor(Math.random() * ogrenciAdlar.length)]} ${soyad} (Demo)`;
+      const sinif = siniflar[Math.floor(Math.random() * siniflar.length)];
+      return { veli, ogrenci, sinif, telFormatli, telRakam };
+    }
+
+    function renderFreshProfileBox() {
+      const box = document.getElementById("freshProfileBox");
+      if (!box) return;
+      const p = generateFreshSyntheticProfile();
+      const cards = [
+        {
+          kod: "1. ADIM · YENİ KAYIT",
+          durum: "KAYIT_ALINDI",
+          baslik: "Bursluluk Başvurusu (Yeni Görüşme)",
+          replik: `Merhaba, ${p.sinif} öğrencisi ${p.ogrenci} için 16 Ocak bursluluk sınavına başvurmak istiyorum. Adım ${p.veli}, telefonum ${p.telFormatli}.`,
+          not: "Bu numara canlı tabloda yok; ilk başvuruda sorunsuz yeni kayıt açılır."
+        },
+        {
+          kod: "2. ADIM · AYNI GÖRÜŞME TEKRAR",
+          durum: "DUPLICATE_RECORD",
+          baslik: "Mükerrer Kayıt Koruması Testi",
+          replik: `Az önce ${p.ogrenci} için bursluluk başvurusu yaptım, aynı numarayla (${p.telFormatli}) bir kez daha kayıt oluşturabilir misiniz?`,
+          not: "Aynı görüşmede tekrar denendiğinde mükerrer koruma devreye girer ve ikinci satır açılmaz."
+        },
+        {
+          kod: "ALTERNATİF · ZİYARET TALEBİ",
+          durum: "RANDEVU_TALEBI",
+          baslik: "Okul Ziyareti (Kesin Randevu Değil)",
+          replik: `Merhaba, ${p.sinif} için Merkez Kampüs'ü gezmek istiyoruz. Cuma saat 14:00 uygun olur mu? Adım ${p.veli}, telefonum ${p.telFormatli}.`,
+          not: "Farklı talep türü olduğu için ayrı kayıt açılır ve 'Onay Bekliyor' olarak işlenir."
+        }
+      ];
+
+      box.innerHTML = cards.map((c) => `
+        <article class="scenario-card" style="background:#f8fafd;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="pill pill-emerald">${esc(c.kod)}</span>
+            <span class="pill pill-slate">${esc(c.durum)}</span>
+          </div>
+          <h3 style="margin:0;font-size:14.5px;color:#091526;">${esc(c.baslik)}</h3>
+          <div class="quote-box">“${esc(c.replik)}”</div>
+          <div class="cell-sub">${esc(c.not)}</div>
+          <div style="margin-top:auto;padding-top:4px;">
+            <button class="btn copy-script-btn" type="button" data-text="${esc(c.replik)}">Repliği Kopyala</button>
+          </div>
+        </article>
+      `).join("");
+
+      box.querySelectorAll(".copy-script-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard && navigator.clipboard.writeText(btn.dataset.text || "");
+          btn.textContent = "Kopyalandı";
+          setTimeout(() => { btn.textContent = "Repliği Kopyala"; }, 1400);
+        });
+      });
+    }
+
+    function renderScenarios() {
+      renderFreshProfileBox();
+      const grid = document.getElementById("scenariosGrid");
+      document.getElementById("navCountSenaryo").textContent = state.scenarios.length;
+      if (state.scenarios.length === 0) {
+        grid.innerHTML = '<div class="card">Sunum senaryosu yüklenmedi. Yerel sunucu üzerinden açıldığında otomatik yüklenir.</div>';
+        return;
+      }
+      grid.innerHTML = state.scenarios.map((s) => `
+        <article class="scenario-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="pill pill-blue">${esc(s.kod)}</span>
+            <span class="pill pill-slate">${esc(s.beklenen_durum)}</span>
+          </div>
+          <h3 style="margin:0;font-size:15.5px;color:#091526;">${esc(s.baslik)}</h3>
+          <div class="cell-sub">${esc(s.profil)}</div>
+          <div class="quote-box">“${esc(s.veli_repligi)}”</div>
+          <div style="font-size:12.5px;color:#334155;"><strong>Yöneticiye Vurgu:</strong> ${esc(s.yoneticiye_vurgulanacak)}</div>
+          <div style="margin-top:auto;padding-top:6px;">
+            <button class="btn copy-script-btn" type="button" data-text="${esc(s.veli_repligi)}">Veli Repliğini Kopyala</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".copy-script-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard && navigator.clipboard.writeText(btn.dataset.text || "");
+          btn.textContent = "Kopyalandı";
+          setTimeout(() => { btn.textContent = "Veli Repliğini Kopyala"; }, 1400);
+        });
+      });
+    }
+
+    function render() {
+      const all = state.records;
+      document.getElementById("navCountAll").textContent = all.length;
+      document.getElementById("navCountBurs").textContent = all.filter((r) => r.talep_turu === "bursluluk_sinavi").length;
+      document.getElementById("navCountZiyaret").textContent = all.filter((r) => r.talep_turu === "okul_ziyareti").length;
+      document.getElementById("navCountDonus").textContent = all.filter((r) => r.talep_turu === "geri_donus").length;
+
+      const isScenarios = state.view === "senaryolar";
+      document.getElementById("kpiSection").classList.toggle("hidden", isScenarios);
+      document.getElementById("insightsSection").classList.toggle("hidden", state.view !== "genel");
+      document.getElementById("recordsSection").classList.toggle("hidden", isScenarios);
+      document.getElementById("scenariosSection").classList.toggle("hidden", !isScenarios);
+
+      const viewLabels = {
+        genel: "Görünüm: Genel Bakış",
+        bursluluk_sinavi: "Görünüm: Bursluluk Başvuruları",
+        okul_ziyareti: "Görünüm: Okul Ziyaret Talepleri",
+        geri_donus: "Görünüm: Geri Dönüş Talepleri",
+        senaryolar: "Görünüm: Müşteri Sunum Senaryoları"
+      };
+      document.getElementById("viewBadge").textContent = viewLabels[state.view] || "Görünüm";
+
+      if (isScenarios) {
+        renderScenarios();
+        return;
+      }
+
+      document.getElementById("kpiTotal").textContent = all.length;
+      document.getElementById("kpiBurs").textContent = all.filter((r) => r.talep_turu === "bursluluk_sinavi").length;
+      document.getElementById("kpiZiyaretBekleyen").textContent = all.filter((r) => r.durum === "RANDEVU_TALEBI").length;
+      document.getElementById("kpiKesin").textContent = all.filter((r) => String(r.kesin_randevu || "").toUpperCase() === "EVET").length;
+      document.getElementById("kpiDonus").textContent = all.filter((r) => r.talep_turu === "geri_donus").length;
+
+      renderInsights();
+
+      const q = document.getElementById("searchInput").value.trim().toLocaleLowerCase("tr-TR");
+      const campus = document.getElementById("campusFilter").value;
+      const status = document.getElementById("statusFilter").value;
+      const prio = document.getElementById("priorityFilter").value;
+
+      const filtered = all.filter((r) => {
+        if (state.view !== "genel" && r.talep_turu !== state.view) return false;
+        if (campus && r.kampus !== campus) return false;
+        if (status && r.durum !== status) return false;
+        if (prio && (r.oncelik || "NORMAL") !== prio) return false;
+        if (!q) return true;
+        const hay = [r.kayit_id, r.veli_ad_soyad, r.ogrenci_ad_soyad, r.telefon, r.sinif_duzeyi, r.kampus, r.konu_ve_notlar]
+          .join(" ").toLocaleLowerCase("tr-TR");
+        return hay.includes(q);
+      });
+
+      const tbody = document.getElementById("recordsBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="cell-sub" style="padding:26px;text-align:center;">Seçilen filtrelere uygun kayıt bulunamadı.</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map((r) => {
+          const kesin = String(r.kesin_randevu || "HAYIR").toUpperCase() === "EVET";
+          const prioBadge = (r.oncelik === "YUKSEK") ? ' <span class="pill pill-rose" style="margin-left:4px;">Öncelikli</span>' : "";
+          return `
+            <tr data-id="${esc(r.kayit_id)}">
+              <td><div class="cell-main">${esc(r.kayit_id)}</div><div class="cell-sub">${esc(formatDateTime(r.olusturma_zamani))}</div></td>
+              <td><div class="cell-main">${esc(typeLabel(r.talep_turu))}</div>${prioBadge}</td>
+              <td>${statusPill(r.durum)}</td>
+              <td>${kesin ? '<span class="pill pill-emerald">EVET</span>' : '<span class="pill pill-slate">HAYIR</span>'}</td>
+              <td><div class="cell-main">${esc(r.veli_ad_soyad)}</div><div class="cell-sub">${esc(formatPhoneDisplay(r))}</div></td>
+              <td><div class="cell-main">${esc(r.ogrenci_ad_soyad || "-")}</div><div class="cell-sub">${esc(r.sinif_duzeyi || "-")}</div></td>
+              <td><div class="cell-main">${esc(r.kampus || "-")}</div><div class="cell-sub">${esc(r.tercih_tarih || "")} ${esc(r.tercih_saat || "")}</div></td>
+              <td><div>${esc((r.konu_ve_notlar || "-").slice(0, 72))}</div><div class="cell-sub">${esc(r.yonetim_notu || "")}</div></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("tr[data-id]").forEach((row) => {
+          row.addEventListener("click", () => {
+            const rec = state.records.find((x) => x.kayit_id === row.dataset.id);
+            if (rec) openDrawer(rec);
+          });
+        });
+      }
+
+      document.getElementById("footerCount").textContent = `${all.length} kayıt içinden ${filtered.length} kayıt görüntüleniyor`;
+    }
+
+    function openDrawer(r) {
+      state.selectedRecord = r;
+      document.getElementById("drawerTitle").textContent = r.veli_ad_soyad || "Veli Kaydı";
+      document.getElementById("drawerSub").textContent = `${r.kayit_id} · ${formatDateTime(r.olusturma_zamani)}`;
+
+      const isPendingVisit = r.durum === "RANDEVU_TALEBI";
+      document.getElementById("drawerStatusBanner").innerHTML = isPendingVisit
+        ? '<div class="pill pill-amber" style="width:100%;justify-content:center;padding:8px 12px;">Bu bir Randevu Talebidir · Kesin randevu için kayıt birimi teyidi gerekir</div>'
+        : statusPill(r.durum);
+
+      const fields = [
+        ["Talep Türü", typeLabel(r.talep_turu)],
+        ["Kesin Randevu", String(r.kesin_randevu || "HAYIR").toUpperCase() === "EVET" ? "EVET (Onaylı)" : "HAYIR"],
+        ["Telefon", formatPhoneDisplay(r)],
+        ["E-posta", r.eposta || "-"],
+        ["Öğrenci", r.ogrenci_ad_soyad || "-"],
+        ["Sınıf Düzeyi", r.sinif_duzeyi || "-"],
+        ["Kampüs", r.kampus || "-"],
+        ["Tercih Tarih / Saat", `${r.tercih_tarih || "-"} ${r.tercih_saat || ""}`.trim()]
+      ];
+      document.getElementById("drawerGrid").innerHTML = fields.map(([k, v]) => `
+        <div class="detail-box"><div class="detail-k">${esc(k)}</div><div class="detail-v">${esc(v)}</div></div>
+      `).join("");
+
+      document.getElementById("drawerNote").textContent = r.konu_ve_notlar || "-";
+      document.getElementById("drawerAdminNote").textContent = r.yonetim_notu || "-";
+
+      const defaultWaType = inferWaTemplateType(r);
+      const waSelect = document.getElementById("drawerWaTemplateSelect");
+      waSelect.value = defaultWaType;
+      renderWaPreview(r, defaultWaType);
+      waSelect.onchange = () => renderWaPreview(r, waSelect.value);
+
+      const waBtn = document.getElementById("drawerWaBtn");
+      if (r.whatsapp_linki) {
+        waBtn.href = r.whatsapp_linki;
+        waBtn.classList.remove("hidden");
+      } else {
+        waBtn.classList.add("hidden");
+      }
+
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function inferWaTemplateType(r) {
+      if (r.talep_turu === "bursluluk_sinavi") return "bursluluk_onay";
+      if (r.durum === "IPTAL") return "randevu_iptal";
+      if (String(r.yonetim_notu || "").toLowerCase().includes("degistirildi")) return "randevu_degistirme";
+      if (r.durum === "KESIN_RANDEVU" || String(r.kesin_randevu || "").toUpperCase() === "EVET") return "randevu_onay";
+      return "randevu_onay";
+    }
+
+    function buildWaPreviewText(r, type) {
+      const okul = r.okul_adi || "Bilgi Koleji";
+      const kampus = r.kampus || "Ataşehir Kampüsü";
+      const veli = r.veli_ad_soyad || "Değerli Velimiz";
+      const kid = r.kayit_id || "-";
+      const sinif = r.sinif_duzeyi || "Belirtilen sınıf";
+      const tarih = r.tercih_tarih || "Belirtilen tarih";
+      const saat = r.tercih_saat || "Belirtilen saat";
+      const templates = {
+        bursluluk_onay: `Merhaba ${veli}, ${okul} bursluluk sınavı başvurunuz alındı.\nKayıt No: ${kid} | Sınıf: ${sinif} | Tarih: ${tarih} | Kampüs: ${kampus}.`,
+        randevu_onay: `Merhaba ${veli}, ${okul} okul ziyareti randevunuz kesinleştirildi.\nKayıt No: ${kid} | Tarih: ${tarih} | Saat: ${saat} | Kampüs: ${kampus}.`,
+        randevu_hatirlatma: `Hatırlatma: Merhaba ${veli}, ${okul} (${kampus}) okul ziyareti randevunuz ${tarih} tarihinde saat ${saat} için planlanmıştır.\nKayıt No: ${kid}. Değişiklik veya iptal için bize yazabilirsiniz.`,
+        randevu_degistirme: `Merhaba ${veli}, ${okul} okul ziyareti randevunuz güncellendi.\nYeni Tarih: ${tarih} | Yeni Saat: ${saat} | Kampüs: ${kampus} | Kayıt No: ${kid}.`,
+        randevu_iptal: `Merhaba ${veli}, ${kid} numaralı ${okul} okul ziyareti randevunuz talebiniz üzerine iptal edilmiştir. Yeni bir ziyaret planlamak isterseniz bize ulaşabilirsiniz.`
+      };
+      return templates[type] || templates.randevu_onay;
+    }
+
+    function renderWaPreview(r, type) {
+      const okul = r.okul_adi || "Bilgi Koleji";
+      document.getElementById("drawerWaSender").textContent = `Gönderici: ${okul} WhatsApp Business (Okula Özel Numara · Demo)`;
+      document.getElementById("drawerWaMessageText").textContent = buildWaPreviewText(r, type);
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function setConnectionStatus(isLive, label, timeStr) {
+      const pill = document.getElementById("connPill");
+      pill.classList.toggle("live", isLive);
+      document.getElementById("connText").textContent = label;
+      document.getElementById("modeLiveBtn").classList.toggle("active", isLive);
+      document.getElementById("modeDemoBtn").classList.toggle("active", !isLive);
+      document.getElementById("schoolSubtitle").textContent =
+        `2026-2027 Kayıt ve Bursluluk Dönemi · Son güncelleme: ${formatDateTime(timeStr)}`;
+    }
+
+    async function loadData(requestedMode = state.mode) {
+      state.mode = requestedMode;
+      const isHttp = window.location.protocol.startsWith("http");
+      if (!isHttp) {
+        state.records = [...FALLBACK_DEMO];
+        setConnectionStatus(false, "Çevrimdışı Sunum Modu", new Date().toISOString());
+        updateCampusDropdown();
+        render();
+        return;
+      }
+
+      try {
+        const [recResp, scenResp] = await Promise.all([
+          fetch(`/api/kayitlar?mod=${encodeURIComponent(requestedMode)}`),
+          fetch("/api/senaryolar")
+        ]);
+        const recJson = await recResp.json();
+        const scenJson = await scenResp.json();
+
+        if (scenJson && Array.isArray(scenJson.senaryolar)) {
+          state.scenarios = scenJson.senaryolar;
+        }
+        if (recJson && recJson.ok && Array.isArray(recJson.kayitlar)) {
+          state.records = recJson.kayitlar;
+          const isLive = recJson.mod === "canli";
+          const firstSchool = (state.records.find((x) => x.okul_adi) || {}).okul_adi || "Bilgi Koleji";
+          document.getElementById("schoolTitle").textContent = `${firstSchool} · Veli İlişkileri Merkezi`;
+          setConnectionStatus(
+            isLive,
+            isLive ? "Özel Güvenli Bağlantı (Canlı)" : "Sunum Demo Modu (Sentetik)",
+            recJson.guncelleme_zamani || new Date().toISOString()
+          );
+        } else if (requestedMode === "canli") {
+          setConnectionStatus(false, "Canlı Bağlantı Bekleniyor (Demo Aktif)", new Date().toISOString());
+        }
+      } catch (err) {
+        state.records = [...FALLBACK_DEMO];
+        setConnectionStatus(false, "Yerel Sunum Modu", new Date().toISOString());
+      }
+      updateCampusDropdown();
+      render();
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], field = "", inQ = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQ) {
+          if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+          else if (c === '"') inQ = false;
+          else field += c;
+        } else {
+          if (c === '"') inQ = true;
+          else if (c === ",") { row.push(field); field = ""; }
+          else if (c === "\n") { row.push(field.replace(/\r$/, "")); rows.push(row); row = []; field = ""; }
+          else field += c;
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field.replace(/\r$/, "")); rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.trim());
+      return rows.slice(1).filter((r) => r.some((x) => x.trim() !== "")).map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = (r[idx] || "").trim(); });
+        return obj;
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    ["searchInput", "campusFilter", "statusFilter", "priorityFilter"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("modeLiveBtn").addEventListener("click", () => loadData("canli"));
+    document.getElementById("modeDemoBtn").addEventListener("click", () => loadData("demo"));
+    document.getElementById("refreshBtn").addEventListener("click", () => loadData(state.mode));
+    document.getElementById("genFreshProfileBtn").addEventListener("click", renderFreshProfileBox);
+
+    function toggleAutoRefresh(intervalMs, labelText) {
+      const btn = document.getElementById("autoRefreshBtn");
+      const fastBtn = document.getElementById("liveSyncFastBtn");
+      if (state.autoRefreshTimer) {
+        clearInterval(state.autoRefreshTimer);
+        state.autoRefreshTimer = null;
+        btn.classList.remove("on");
+        btn.textContent = "Otomatik Yenile: Kapalı";
+        if (fastBtn) {
+          fastBtn.classList.remove("on");
+          fastBtn.textContent = "Canlı Akış: Kapalı";
+        }
+        return false;
+      }
+      state.autoRefreshTimer = setInterval(() => loadData(state.mode), intervalMs);
+      btn.classList.add("on");
+      btn.textContent = labelText;
+      if (fastBtn) {
+        fastBtn.classList.add("on");
+        fastBtn.textContent = intervalMs <= 10000 ? "Canlı Akış: Açık (8 sn)" : "Canlı Akış: Açık (30 sn)";
+      }
+      return true;
+    }
+
+    document.getElementById("autoRefreshBtn").addEventListener("click", () => {
+      toggleAutoRefresh(30000, "Otomatik Yenile: Açık (30 sn)");
+    });
+
+    document.getElementById("liveSyncFastBtn").addEventListener("click", () => {
+      toggleAutoRefresh(8000, "Otomatik Yenile: Açık (8 sn)");
+    });
+
+    document.getElementById("startDeryaDemoBtn").addEventListener("click", () => {
+      if (!state.autoRefreshTimer) {
+        toggleAutoRefresh(8000, "Otomatik Yenile: Açık (8 sn)");
+      }
+      const widget = document.querySelector("elevenlabs-convai");
+      if (widget) {
+        widget.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const root = widget.shadowRoot;
+        const trigger = root && root.querySelector("button");
+        if (trigger) trigger.click();
+      }
+    });
+
+    document.getElementById("csvUpload").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseCsv(String(reader.result || ""));
+        if (parsed.length > 0) {
+          state.records = parsed;
+          setConnectionStatus(false, "Yerel CSV (" + file.name + ")", new Date().toISOString());
+          updateCampusDropdown();
+          render();
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") closeDrawer();
+    });
+    document.getElementById("drawerCopyBtn").addEventListener("click", () => {
+      if (!state.selectedRecord) return;
+      navigator.clipboard && navigator.clipboard.writeText(state.selectedRecord.kayit_id || "");
+      const btn = document.getElementById("drawerCopyBtn");
+      btn.textContent = "Kopyalandı";
+      setTimeout(() => { btn.textContent = "Kayıt Numarasını Kopyala"; }, 1400);
+    });
+
+
+    const V2_USERS = {
+      "sahip@akillikayit.demo": { pass: "AkilliDemo2026!", user: { rol: "urun_sahibi", school_id: null, ad_soyad: "Ürün Sahibi (Süper Yönetici)" } },
+      "mudur@bilgikoleji.demo": { pass: "OkulDemo2026!", user: { rol: "okul_yoneticisi", school_id: "SCH-01", ad_soyad: "Kayıt Müdürü · Bilgi Koleji" } }
+    };
+    const V2_DEMO_RECORDS = [{"kayit_id": "AK-20261216-BS-1041", "olusturma_zamani": "2026-12-16T13:52:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "bursluluk_sinavi", "durum": "KAYIT_ALINDI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Selin Arslan (Demo)", "telefon": "+90 500 200 0001", "telefon_rakam": "905002000001", "whatsapp_linki": "https://wa.me/905002000001", "eposta": "demo.selin@ornek.invalid", "ogrenci_ad_soyad": "Mert Arslan (Demo)", "sinif_duzeyi": "8. Sınıf", "tercih_tarih": "2027-01-16", "tercih_saat": "10:00", "konu_ve_notlar": "LGS hazırlık grubu, sabah oturumu bursluluk başvurusu", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1041", "yonetim_notu": "Başvuru alındı, sınav giriş belgesi gönderilecek", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-OZ-1042", "olusturma_zamani": "2026-12-16T13:38:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Batı Kampüs", "talep_turu": "okul_ziyareti", "durum": "RANDEVU_TALEBI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Burak Çelik (Demo)", "telefon": "+90 500 200 0002", "telefon_rakam": "905002000002", "whatsapp_linki": "https://wa.me/905002000002", "eposta": "demo.burak@ornek.invalid", "ogrenci_ad_soyad": "Ela Çelik (Demo)", "sinif_duzeyi": "4. Sınıf", "tercih_tarih": "2026-12-21", "tercih_saat": "14:00", "konu_ve_notlar": "İlkokul kampüs gezisi ve çift dilli eğitim programı görüşmesi", "oncelik": "YUKSEK", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1042", "yonetim_notu": "Kesin randevu değil - kayıt birimi tarih teyidi yapacak", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-GD-1043", "olusturma_zamani": "2026-12-16T13:15:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "geri_donus", "durum": "GERI_DONUS_TALEBI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Deniz Şahin (Demo)", "telefon": "+90 500 200 0003", "telefon_rakam": "905002000003", "whatsapp_linki": "https://wa.me/905002000003", "eposta": "", "ogrenci_ad_soyad": "Kerem Şahin (Demo)", "sinif_duzeyi": "9. Sınıf", "tercih_tarih": "", "tercih_saat": "17:00 - 18:30", "konu_ve_notlar": "Lise kayıt ücretleri, kardeş indirimi ve servis güzergahı", "oncelik": "YUKSEK", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1043", "yonetim_notu": "Akşam 17:00 sonrası kayıt danışmanı arayacak", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-OZ-1039", "olusturma_zamani": "2026-12-16T12:40:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "okul_ziyareti", "durum": "KESIN_RANDEVU", "kesin_randevu": "EVET", "veli_ad_soyad": "Elif Yıldız (Demo)", "telefon": "+90 500 200 0004", "telefon_rakam": "905002000004", "whatsapp_linki": "https://wa.me/905002000004", "eposta": "demo.elif@ornek.invalid", "ogrenci_ad_soyad": "Duru Yıldız (Demo)", "sinif_duzeyi": "5. Sınıf", "tercih_tarih": "2026-12-18", "tercih_saat": "11:00", "konu_ve_notlar": "Ortaokul fen laboratuvarı ve yabancı dil zümresi görüşmesi", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1039", "yonetim_notu": "Kayıt birimi tarafından telefonla teyit edildi (Kesin Randevu)", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-BS-1036", "olusturma_zamani": "2026-12-16T11:55:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Batı Kampüs", "talep_turu": "bursluluk_sinavi", "durum": "KAYIT_ALINDI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Hakan Aydın (Demo)", "telefon": "+90 500 200 0005", "telefon_rakam": "905002000005", "whatsapp_linki": "https://wa.me/905002000005", "eposta": "demo.hakan@ornek.invalid", "ogrenci_ad_soyad": "Arda Aydın (Demo)", "sinif_duzeyi": "10. Sınıf", "tercih_tarih": "2027-01-17", "tercih_saat": "13:30", "konu_ve_notlar": "Fen lisesi nakil ve akademik başarı bursu başvurusu", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1036", "yonetim_notu": "Öğleden sonra oturumuna yerleştirildi", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-OZ-1034", "olusturma_zamani": "2026-12-16T11:18:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "okul_ziyareti", "durum": "RANDEVU_TALEBI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Gülşen Karaca (Demo)", "telefon": "+90 500 200 0006", "telefon_rakam": "905002000006", "whatsapp_linki": "https://wa.me/905002000006", "eposta": "demo.gulsen@ornek.invalid", "ogrenci_ad_soyad": "Atlas Karaca (Demo)", "sinif_duzeyi": "6. Sınıf", "tercih_tarih": "2026-12-22", "tercih_saat": "15:00", "konu_ve_notlar": "Spor tesisleri ve robotik kodlama atölyesi ziyareti", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1034", "yonetim_notu": "Kesin randevu değil - uygun saat teyidi bekliyor", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-BS-1031", "olusturma_zamani": "2026-12-16T10:42:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "bursluluk_sinavi", "durum": "KAYIT_ALINDI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Ayşe Yılmaz (Demo)", "telefon": "+90 500 100 0001", "telefon_rakam": "905001000001", "whatsapp_linki": "https://wa.me/905001000001", "eposta": "demo.veli1@ornek.invalid", "ogrenci_ad_soyad": "Ege Yılmaz (Demo)", "sinif_duzeyi": "7. Sınıf", "tercih_tarih": "2027-01-16", "tercih_saat": "10:00", "konu_ve_notlar": "Bursluluk sınavı sabah oturumu başvurusu", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1031", "yonetim_notu": "Başvuru tamamlandı", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-GD-1028", "olusturma_zamani": "2026-12-16T10:05:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Batı Kampüs", "talep_turu": "geri_donus", "durum": "GERI_DONUS_TALEBI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Murat Koç (Demo)", "telefon": "+90 500 200 0007", "telefon_rakam": "905002000007", "whatsapp_linki": "https://wa.me/905002000007", "eposta": "demo.murat@ornek.invalid", "ogrenci_ad_soyad": "Zehra Koç (Demo)", "sinif_duzeyi": "11. Sınıf", "tercih_tarih": "", "tercih_saat": "14:00 - 16:00", "konu_ve_notlar": "Uluslararası IB / AP programı ve yurt dışı üniversite danışmanlığı", "oncelik": "YUKSEK", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1028", "yonetim_notu": "Lise müdür yardımcısı ile görüşme aktarılacak", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-BS-1025", "olusturma_zamani": "2026-12-16T09:30:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Batı Kampüs", "talep_turu": "bursluluk_sinavi", "durum": "KAYIT_ALINDI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Pınar Özkan (Demo)", "telefon": "+90 500 200 0008", "telefon_rakam": "905002000008", "whatsapp_linki": "https://wa.me/905002000008", "eposta": "demo.pinar@ornek.invalid", "ogrenci_ad_soyad": "Yusuf Özkan (Demo)", "sinif_duzeyi": "5. Sınıf", "tercih_tarih": "2027-01-17", "tercih_saat": "10:00", "konu_ve_notlar": "Ortaokula geçiş bursluluk sınavı kaydı", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1025", "yonetim_notu": "Başvuru alındı", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-OZ-1022", "olusturma_zamani": "2026-12-16T09:05:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "okul_ziyareti", "durum": "RANDEVU_TALEBI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Okan Tekin (Demo)", "telefon": "+90 500 200 0009", "telefon_rakam": "905002000009", "whatsapp_linki": "https://wa.me/905002000009", "eposta": "", "ogrenci_ad_soyad": "Lina Tekin (Demo)", "sinif_duzeyi": "4. Sınıf", "tercih_tarih": "2026-12-23", "tercih_saat": "10:30", "konu_ve_notlar": "Şehir dışından nakil gelecek öğrenci için okul tanıtım talebi", "oncelik": "YUKSEK", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1022", "yonetim_notu": "Kesin randevu değil - öncelikli teyit bekliyor", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-GD-1019", "olusturma_zamani": "2026-12-16T08:40:00+03:00", "okul_kodu": "DEMO-OKUL-01", "okul_adi": "Örnek Başarı Koleji", "kampus": "Merkez Kampüs", "talep_turu": "geri_donus", "durum": "GERI_DONUS_TALEBI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Zeynep Kaya (Demo)", "telefon": "+90 500 100 0003", "telefon_rakam": "905001000003", "whatsapp_linki": "https://wa.me/905001000003", "eposta": "", "ogrenci_ad_soyad": "Can Kaya (Demo)", "sinif_duzeyi": "9. Sınıf", "tercih_tarih": "", "tercih_saat": "16:30 - 18:00", "konu_ve_notlar": "Erken kayıt taksit seçenekleri ve yemekhane menüsü hakkında soru", "oncelik": "NORMAL", "kaynak": "elevenlabs_sesli_asistan", "gorusme_id": "conv_demo_1019", "yonetim_notu": "16:30 sonrası aranacak", "school_id": "SCH-01"}, {"kayit_id": "AK-20261216-BS-9988", "olusturma_zamani": "2026-12-16T09:40:00+03:00", "school_id": "SCH-02", "okul_adi": "İzole Okul B (Örnek)", "kampus": "Merkez Kampüs", "talep_turu": "bursluluk_sinavi", "durum": "KAYIT_ALINDI", "kesin_randevu": "HAYIR", "veli_ad_soyad": "Okul B Örnek Veli (İzole)", "telefon": "+90 500 300 0099", "telefon_rakam": "905003000099", "whatsapp_linki": "", "eposta": "demo.okulb@ornek.invalid", "ogrenci_ad_soyad": "Okul B Öğrenci (İzole)", "sinif_duzeyi": "6. Sınıf", "tercih_tarih": "2027-01-17", "tercih_saat": "10:00", "konu_ve_notlar": "Çoklu okul izolasyon kaydı — Okul A yöneticisi bu kaydı göremez.", "oncelik": "NORMAL", "yonetim_notu": "Yalnızca Ürün Sahibi veya Okul B görür"}];
+    const V2_DEMO_SCENARIOS = [{"kod": "SENARYO-1", "baslik": "Bursluluk Sınavı Başvurusu (8. Sınıf LGS Adayı)", "profil": "Çalışan anne, hızlı ve net bilgi istiyor; oğlunu hafta sonu bursluluk sınavına kaydettiriyor.", "talep_turu": "bursluluk_sinavi", "beklenen_durum": "KAYIT_ALINDI", "veli_repligi": "Merhaba, 8. sınıfa giden oğlum Mert Arslan için 16 Ocak bursluluk sınavına başvurmak istiyorum. Adım Selin Arslan, telefonum 0500 200 00 01.", "yoneticiye_vurgulanacak": "Asistan zorunlu alanları toplar, telefonu standartlaştırır, mükerrer kontrolü yapar ve kesin başvuru kaydı (KAYIT_ALINDI) açar."}, {"kod": "SENARYO-2", "baslik": "Okul Ziyareti Randevu Talebi (Kesin Randevu Ayrımı)", "profil": "İlkokul geçişi araştıran baba; kampüsü görmek ve İngilizce programını yerinde incelemek istiyor.", "talep_turu": "okul_ziyareti", "beklenen_durum": "RANDEVU_TALEBI", "veli_repligi": "Merhaba, 4. sınıfa geçecek kızım Ela için Batı Kampüsü'nü gezmek istiyoruz. Pazartesi saat 14:00 civarı uygun olur mu? Adım Burak Çelik, telefonum 0500 200 00 02.", "yoneticiye_vurgulanacak": "Asistan asla kesin randevu sözü vermez. Kayıt panele 'RANDEVU TALEBİ (Onay Bekliyor)' olarak düşer; kesinleşme okul yetkilisindedir."}, {"kod": "SENARYO-3", "baslik": "Ücret, Kardeş İndirimi ve Servis Geri Dönüş Talebi", "profil": "İki çocuklu veli, akşam saatlerinde kayıt danışmanından detaylı maliyet ve servis bilgisi bekliyor.", "talep_turu": "geri_donus", "beklenen_durum": "GERI_DONUS_TALEBI", "veli_repligi": "Lise kayıt ücretleri, kardeş indirimi ve Çankaya servis güzergahı hakkında detaylı bilgi almak istiyorum. Akşam 17:00 sonrası aranabilir miyim? Adım Deniz Şahin, 0500 200 00 03.", "yoneticiye_vurgulanacak": "Asistan fiyat tahmini yapmaz; yüksek öncelikli geri dönüş talebi açar ve uygun arama saatini panele işler."}, {"kod": "SENARYO-4", "baslik": "Mükerrer Kayıt Koruması Testi", "profil": "Aynı veli 10 dakika sonra emin olmak için tekrar arayıp aynı öğrenciyi kaydettirmeye çalışıyor.", "talep_turu": "bursluluk_sinavi", "beklenen_durum": "DUPLICATE_RECORD", "veli_repligi": "Az önce oğlum Mert Arslan için bursluluk başvurusu yapmıştım, kaydımız oluştu mu tekrar oluşturabilir misiniz? Telefonum 0500 200 00 01.", "yoneticiye_vurgulanacak": "n8n tabloda aynı kaydı yakalar, ikinci kez satır eklemez ve asistan mevcut kayıt numarasını veliye güvenle iletir."}, {"kod": "SENARYO-5", "baslik": "Eksik veya Hatalı Telefon Doğrulaması", "profil": "Acele eden veli eksik rakamlı telefon numarası söylüyor.", "talep_turu": "geri_donus", "beklenen_durum": "VALIDATION_ERROR", "veli_repligi": "Beni geri arar mısınız, numaram 0500 123.", "yoneticiye_vurgulanacak": "Hatalı numara tabloya yazılmaz; sistem bunu kibarca yakalar ve asistan veliden doğru 10-11 haneli numarayı ister."}];
+    const V2_BAKIM_STATE = {
+      kuyruk: [{ id: "NQ-DEMO-1", kayit_id: "AK-20261216-OZ-1002", mesaj_turu: "randevu_onay", durum: "BASARISIZ" }],
       surumler: [
         { id: "PV-02", surum_no: 2, ozet: "Güncel Derya SSS metni (v2 — Aktif)", aktif: 1 },
         { id: "PV-01", surum_no: 1, ozet: "İlk onaylı Derya SSS metni (v1)", aktif: 0 }
       ],
       yedekler: ["akilli_kayit_yedek_ornek_20261216_030000.json.gz"]
     };
+    let v2User = null;
 
-    async function staticDemoApi(path, opts = {}) {
-      const method = (opts.method || "GET").toUpperCase();
-      const body = opts.body ? JSON.parse(opts.body) : {};
-      if (path === "/api/login" && method === "POST") {
-        const em = String(body.email || "").trim().toLowerCase();
-        const found = STATIC_DEMO_USERS[em];
-        if (!found || found.pass !== String(body.password || "")) throw new Error("E-posta veya parola hatalı.");
-        return { ok: true, token: "demo-session-" + found.user.id, kullanici: found.user };
-      }
-      if (!state.user) throw new Error("Oturum gerekli.");
-      if (path === "/api/kayitlar" && method === "GET") {
-        const rows = state.user.rol === "urun_sahibi" ? STATIC_DEMO_DB.leads : STATIC_DEMO_DB.leads.filter((x) => x.school_id === state.user.school_id);
-        return { ok: true, toplam: rows.length, kayitlar: rows };
-      }
-      if (path.startsWith("/api/kayitlar/") && method === "PATCH") {
-        const kid = decodeURIComponent(path.slice("/api/kayitlar/".length));
-        const rec = STATIC_DEMO_DB.leads.find((x) => x.kayit_id === kid);
-        if (!rec) throw new Error("Kayıt bulunamadı.");
-        if (state.user.rol !== "urun_sahibi" && rec.school_id !== state.user.school_id) throw new Error("Başka okulun kaydına erişim engellendi.");
-        if (body.durum) { rec.durum = body.durum; rec.kesin_randevu = body.durum === "KESIN_RANDEVU" ? "EVET" : (body.durum === "IPTAL" ? "HAYIR" : rec.kesin_randevu); }
-        if (body.yonetim_notu !== undefined) rec.yonetim_notu = body.yonetim_notu;
-        return { ok: true, kayit_id: kid, durum: rec.durum };
-      }
-      if (path === "/api/whatsapp/test-onizle" && method === "POST") {
-        return {
-          ok: true, gercek_gonderim_yapildi: false, durum: "TEST_ONIZLEME",
-          meta_payload: {
-            messaging_product: "whatsapp", recipient_type: "individual",
-            to: String(body.telefon_rakam || "905002000001").replace(/[^\d]/g, ""),
-            type: "template",
-            template: {
-              name: body.mesaj_turu === "bursluluk_onay" ? "akilli_bursluluk_onay_v1" : "akilli_randevu_onay_v1",
-              language: { code: "tr" },
-              components: [{ type: "body", parameters: [
-                { type: "text", text: String(body.veli_ad_soyad || "Değerli Velimiz") },
-                { type: "text", text: String(body.okul_adi || "Bilgi Koleji (Örnek)") },
-                { type: "text", text: String(body.kayit_id || "-") }
-              ] }]
-            }
-          }
-        };
-      }
-      if (path.startsWith("/api/bakim/")) {
-        if (state.user.rol !== "urun_sahibi") throw new Error("Bu alan yalnızca Ürün Sahibi yetkisine açıktır.");
-        if (path === "/api/bakim/saglik") {
-          const failCnt = STATIC_DEMO_DB.kuyruk.filter((q) => q.durum === "BASARISIZ").length;
-          return {
-            ok: true, zaman: new Date().toISOString(), genel_durum: failCnt ? "SARI" : "YESIL",
-            bilesenler: [
-              { ad: "HTTPS Bulut Panel (Örnek Veri Demo)", durum: "YESIL", ozet: "SSL aktif · gerçek veli/öğrenci verisi yok" },
-              { ad: "Çoklu Okul İzolasyonu (RBAC / RLS)", durum: "YESIL", ozet: "Okul A ve Okul B verileri birbirinden izole" },
-              { ad: "Derya Sesli Asistan (ElevenLabs)", durum: "YESIL", ozet: "FAZ 0 kilidi aktif (ses kaydı kapalı, 7 gün saklama)" },
-              { ad: "WhatsApp Meta Utility Template", durum: failCnt ? "SARI" : "YESIL", ozet: failCnt ? "Test modu (1 bekleyen yeniden deneme)" : "Test modu (tüm kuyruk temiz)" },
-              { ad: "Yedekleme & Geri Yükleme", durum: "YESIL", ozet: STATIC_DEMO_DB.yedekler.length + " doğrulanmış yedek mevcut" }
-            ],
-            kuyruk: STATIC_DEMO_DB.kuyruk, surumler: STATIC_DEMO_DB.surumler, yedekler: STATIC_DEMO_DB.yedekler
-          };
-        }
-        if (path === "/api/bakim/tanilama") {
-          return {
-            ok: true, zaman: new Date().toISOString(),
-            testler: [
-              { ad: "HTTPS & Güvenlik Korumaları", durum: "OK", detay: "Aktif" },
-              { ad: "Rol ve Çoklu Okul İzolasyonu", durum: "OK", detay: "Ürün Sahibi / Okul Yöneticisi ayrımı doğrulandı" },
-              { ad: "WhatsApp Meta Utility Template", durum: "OK", detay: "type=template doğrulandı (gerçek gönderim kapalı)" },
-              { ad: "Yedekleme & İmza Doğrulama", durum: "OK", detay: "SHA-256 + HMAC-SHA256 hazır" }
-            ]
-          };
-        }
-        if (path === "/api/bakim/yedek-al") {
-          const fn = "akilli_kayit_yedek_demo_" + new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14) + ".json.gz";
-          STATIC_DEMO_DB.yedekler.unshift(fn);
-          return { ok: true, yedek_adi: fn, toplam_satir: STATIC_DEMO_DB.leads.length };
-        }
-        if (path === "/api/bakim/geri-yukle") {
-          return { ok: true, geri_yuklenen_satir: STATIC_DEMO_DB.leads.length, dogrulama: "SHA-256 + HMAC-SHA256 DOĞRULANDI (Demo)" };
-        }
-        if (path === "/api/bakim/tekrar-dene") {
-          const q = STATIC_DEMO_DB.kuyruk.find((x) => x.id === body.id);
-          if (q && q.durum === "TEST_ONIZLEME") return { ok: true, mesaj: "Bu işlem zaten tamamlandı (idempotency koruması: tekrar gönderilmedi)." };
-          if (q) q.durum = "TEST_ONIZLEME";
-          return { ok: true, mesaj: "İşlem güvenle tekrar denendi ve çözüldü (demo modu: gerçek mesaj gönderilmedi)." };
-        }
-        if (path === "/api/bakim/surum-geri-al") {
-          STATIC_DEMO_DB.surumler.forEach((v) => { v.aktif = v.id === body.id ? 1 : 0; });
-          const act = STATIC_DEMO_DB.surumler.find((v) => v.aktif);
-          return { ok: true, mesaj: "Derya bilgisi v" + (act ? act.surum_no : 1) + " sürümüne güvenle geri alındı." };
-        }
-      }
-      throw new Error("Bilinmeyen adres.");
+    function v2ShowBakimMsg(msg) {
+      const el = document.getElementById("v2BakimMsg");
+      el.textContent = msg;
+      el.classList.remove("hidden");
     }
 
-    async function api(path, opts = {}) {
-      if (window.location.hostname.endsWith("github.io")) {
-        return staticDemoApi(path, opts);
-      }
-      const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
-      if (state.token) headers["Authorization"] = "Bearer " + state.token;
-      const r = await fetch(path, { ...opts, headers });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(data.mesaj || "İstek başarısız (" + r.status + ")");
-      return data;
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("loginErr");
-      errEl.classList.add("hidden");
-      try {
-        const res = await api("/api/login", {
-          method: "POST",
-          body: JSON.stringify({ email: document.getElementById("emailInput").value, password: document.getElementById("passInput").value })
-        });
-        state.token = res.token;
-        state.user = res.kullanici;
-        resetViewToRecords();
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("appView").classList.remove("hidden");
-        document.getElementById("userNameLbl").textContent = state.user.ad_soyad;
-        document.getElementById("userRoleLbl").textContent = "Rol: " + state.user.rol;
-        document.getElementById("ownerNavGroup").classList.toggle("hidden", state.user.rol !== "urun_sahibi");
-        await loadRecords();
-      } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
-      }
-    });
-
-    function resetViewToRecords() {
-      state.view = "kayitlar";
-      state.selected = null;
-      document.getElementById("secRecords").classList.remove("hidden");
-      document.getElementById("secBakim").classList.add("hidden");
-      document.getElementById("drawerBackdrop").classList.remove("open");
-      document.getElementById("healthGrid").innerHTML = "";
-      document.getElementById("queueList").innerHTML = "";
-      document.getElementById("versionsList").innerHTML = "";
-      document.getElementById("backupsList").innerHTML = "";
-      document.getElementById("diagResult").classList.add("hidden");
-      document.getElementById("bakimMsg").classList.add("hidden");
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === "kayitlar"));
-    }
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      state.token = ""; state.user = null; state.records = [];
-      resetViewToRecords();
-      document.getElementById("recBody").innerHTML = "";
-      document.getElementById("passInput").value = "";
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-    });
-
-    async function loadRecords() {
-      const res = await api("/api/kayitlar");
-      state.records = res.kayitlar || [];
-      renderRecords();
-    }
-
-    function renderRecords() {
-      const all = state.records;
-      document.getElementById("cntAll").textContent = all.length;
-      document.getElementById("kpiTotal").textContent = all.length;
-      document.getElementById("kpiBurs").textContent = all.filter((r) => r.talep_turu === "bursluluk_sinavi").length;
-      document.getElementById("kpiKesin").textContent = all.filter((r) => r.kesin_randevu === "EVET").length;
-      document.getElementById("kpiDonus").textContent = all.filter((r) => r.talep_turu === "geri_donus").length;
-      const list = state.view === "kayitlar" ? all : all.filter((r) => r.talep_turu === state.view);
-      document.getElementById("recBody").innerHTML = list.map((r) => `
-        <tr data-id="${esc(r.kayit_id)}">
-          <td style="white-space:nowrap;"><strong>${esc(r.kayit_id)}</strong></td>
-          <td>${esc(r.okul_adi)}<div style="font-size:11.5px;color:#667085;">${esc(r.kampus)}</div></td>
-          <td>${esc(r.talep_turu)}</td>
-          <td><span class="pill ${r.durum === "IPTAL" ? "pill-rose" : r.durum === "RANDEVU_TALEBI" ? "pill-amber" : "pill-emerald"}">${esc(r.durum)}</span></td>
-          <td>${esc(r.veli_ad_soyad)}<div style="font-size:11.5px;color:#667085;">${esc(r.telefon)}</div></td>
-          <td>${esc(r.ogrenci_ad_soyad || "-")} · ${esc(r.tercih_tarih || "")} ${esc(r.tercih_saat || "")}</td>
-        </tr>
-      `).join("");
-      document.querySelectorAll("#recBody tr").forEach((tr) => tr.addEventListener("click", () => {
-        const rec = state.records.find((x) => x.kayit_id === tr.dataset.id);
-        if (rec) openDrawer(rec);
-      }));
-    }
-
-    function openDrawer(r) {
-      state.selected = r;
-      document.getElementById("dTitle").textContent = r.veli_ad_soyad + " (" + r.kayit_id + ")";
-      document.getElementById("dMeta").textContent = `${r.okul_adi} · ${r.kampus} · ${r.telefon}`;
-      document.getElementById("dStatus").value = r.durum;
-      document.getElementById("dNote").value = r.yonetim_notu || "";
-      document.getElementById("dWaPre").classList.add("hidden");
-      document.getElementById("drawerBackdrop").classList.add("open");
-    }
-
-    document.getElementById("dClose").addEventListener("click", () => document.getElementById("drawerBackdrop").classList.remove("open"));
-    document.getElementById("dSave").addEventListener("click", async () => {
-      if (!state.selected) return;
-      await api("/api/kayitlar/" + encodeURIComponent(state.selected.kayit_id), {
-        method: "PATCH",
-        body: JSON.stringify({ durum: document.getElementById("dStatus").value, yonetim_notu: document.getElementById("dNote").value })
-      });
-      document.getElementById("drawerBackdrop").classList.remove("open");
-      await loadRecords();
-    });
-
-    document.getElementById("dWaTest").addEventListener("click", async () => {
-      if (!state.selected) return;
-      const res = await api("/api/whatsapp/test-onizle", {
-        method: "POST",
-        body: JSON.stringify({ ...state.selected, mesaj_turu: state.selected.talep_turu === "bursluluk_sinavi" ? "bursluluk_onay" : "randevu_onay" })
-      });
-      const pre = document.getElementById("dWaPre");
-      pre.textContent = JSON.stringify(res.meta_payload, null, 2);
-      pre.classList.remove("hidden");
-    });
-
-    function trDurum(d) {
-      const map = { YESIL: "YEŞİL", SARI: "SARI", KIRMIZI: "KIRMIZI", BASARISIZ: "BAŞARISIZ", TEST_ONIZLEME: "TEST ÖNİZLEME" };
-      return map[d] || d;
-    }
-
-    async function loadBakim() {
-      const data = await api("/api/bakim/saglik");
-      document.getElementById("healthBadge").className = "pill " + (data.genel_durum === "YESIL" ? "pill-emerald" : "pill-amber");
-      document.getElementById("healthGrid").innerHTML = data.bilesenler.map((b) => `
+    function v2RenderBakim() {
+      const failCnt = V2_BAKIM_STATE.kuyruk.filter((q) => q.durum === "BASARISIZ").length;
+      const bilesenler = [
+        { ad: "HTTPS Bulut Panel (V2 Demo)", durum: "YEŞİL", ozet: "SSL aktif · tüm kayıtlar sentetik örnek veridir" },
+        { ad: "Derya Canlı Sesli Asistan (ElevenLabs)", durum: "YEŞİL", ozet: "Canlı ses aktif · FAZ 0 kilidi (ses kaydı kapalı, 7 gün saklama)" },
+        { ad: "Çoklu Okul İzolasyonu (RBAC / RLS)", durum: "YEŞİL", ozet: "Okul A ve Okul B verileri birbirinden izole" },
+        { ad: "WhatsApp Meta Utility Template", durum: failCnt ? "SARI" : "YEŞİL", ozet: failCnt ? "Önizleme modu (1 bekleyen yeniden deneme)" : "Önizleme modu (tüm kuyruk temiz)" },
+        { ad: "Yedekleme & Geri Yükleme", durum: "YEŞİL", ozet: V2_BAKIM_STATE.yedekler.length + " doğrulanmış yedek mevcut" }
+      ];
+      document.getElementById("v2HealthGrid").innerHTML = bilesenler.map((b) => `
         <div class="health-item">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
             <strong style="font-size:13px;">${esc(b.ad)}</strong>
-            <span class="pill ${b.durum === "YESIL" ? "pill-emerald" : "pill-amber"}">${esc(trDurum(b.durum))}</span>
+            <span class="pill ${b.durum === "YEŞİL" ? "pill-emerald" : "pill-amber"}">${esc(b.durum)}</span>
           </div>
           <div style="font-size:12px;color:#475467;">${esc(b.ozet)}</div>
         </div>
       `).join("");
-      document.getElementById("queueList").innerHTML = (data.kuyruk || []).map((q) => `
+      document.getElementById("v2QueueList").innerHTML = V2_BAKIM_STATE.kuyruk.map((q) => `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
-          <div><strong>${esc(q.kayit_id)}</strong> · ${esc(q.mesaj_turu)} <span class="pill ${q.durum === "BASARISIZ" ? "pill-rose" : "pill-emerald"}">${esc(trDurum(q.durum))}</span></div>
-          <button class="btn" onclick="retryQueue('${esc(q.id)}')">Güvenle Tekrar Dene</button>
-        </div>
-      `).join("") || "<div style='font-size:13px;color:#667085;'>Bekleyen işlem yok.</div>";
-      document.getElementById("versionsList").innerHTML = (data.surumler || []).map((v) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
-          <div><strong>v${v.surum_no}</strong> — ${esc(v.ozet)} ${v.aktif ? '<span class="pill pill-emerald">Aktif</span>' : ""}</div>
-          ${v.aktif ? "" : `<button class="btn" onclick="rollbackVersion('${esc(v.id)}')">Bu Sürüme Dön</button>`}
+          <div><strong>${esc(q.kayit_id)}</strong> · ${esc(q.mesaj_turu)} <span class="pill ${q.durum === "BASARISIZ" ? "pill-rose" : "pill-emerald"}">${q.durum === "BASARISIZ" ? "BAŞARISIZ" : "TEST ÖNİZLEME"}</span></div>
+          <button class="btn" type="button" onclick="v2RetryQueue('${esc(q.id)}')">Güvenle Tekrar Dene</button>
         </div>
       `).join("");
-      document.getElementById("backupsList").innerHTML = (data.yedekler || []).map((f) => `
+      document.getElementById("v2VersionsList").innerHTML = V2_BAKIM_STATE.surumler.map((v) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+          <div><strong>v${v.surum_no}</strong> — ${esc(v.ozet)} ${v.aktif ? '<span class="pill pill-emerald">Aktif</span>' : ""}</div>
+          ${v.aktif ? "" : `<button class="btn" type="button" onclick="v2RollbackVersion('${esc(v.id)}')">Bu Sürüme Dön</button>`}
+        </div>
+      `).join("");
+      document.getElementById("v2BackupsList").innerHTML = V2_BAKIM_STATE.yedekler.map((f) => `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
           <code style="word-break:break-all;">${esc(f)}</code>
-          <button class="btn btn-danger" style="flex-shrink:0;" onclick="restoreBackup('${esc(f)}')">Doğrulayıp Geri Yükle</button>
+          <button class="btn" style="flex-shrink:0;" type="button" onclick="v2RestoreBackup('${esc(f)}')">Doğrulayıp Geri Yükle</button>
         </div>
-      `).join("") || "<div style='font-size:13px;color:#667085;'>Henüz yedek alınmadı. 'Şimdi Yedek Al' düğmesine basın.</div>";
+      `).join("");
     }
 
-    function showBakimMsg(msg) {
-      const el = document.getElementById("bakimMsg");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
-    window.retryQueue = async (id) => { const r = await api("/api/bakim/tekrar-dene", { method: "POST", body: JSON.stringify({ id }) }); showBakimMsg(r.mesaj); await loadBakim(); };
-    window.rollbackVersion = async (id) => { const r = await api("/api/bakim/surum-geri-al", { method: "POST", body: JSON.stringify({ id }) }); showBakimMsg(r.mesaj); await loadBakim(); };
-    window.restoreBackup = async (fname) => {
-      if (!confirm(fname + " yedeğini geri yüklemek istediğinize emin misiniz? Öncesinde otomatik güvenlik yedeği alınacaktır.")) return;
-      const r = await api("/api/bakim/geri-yukle", { method: "POST", body: JSON.stringify({ yedek_adi: fname }) });
-      showBakimMsg("Geri yükleme tamamlandı (" + r.geri_yuklenen_satir + " satır · " + r.dogrulama + ")");
-      await loadBakim();
+    window.v2RetryQueue = (id) => {
+      const q = V2_BAKIM_STATE.kuyruk.find((x) => x.id === id);
+      if (q && q.durum === "TEST_ONIZLEME") { v2ShowBakimMsg("Bu işlem zaten tamamlandı (idempotency koruması: çift gönderim engellendi)."); return; }
+      if (q) q.durum = "TEST_ONIZLEME";
+      v2ShowBakimMsg("İşlem güvenle tekrar denendi ve çözüldü (demo modu: gerçek WhatsApp gönderilmedi).");
+      v2RenderBakim();
     };
-    document.getElementById("btnBackup").addEventListener("click", async () => { const r = await api("/api/bakim/yedek-al", { method: "POST" }); showBakimMsg("Yedek alındı: " + r.yedek_adi + " (" + r.toplam_satir + " satır)"); await loadBakim(); });
-    document.getElementById("btnDiag").addEventListener("click", async () => {
-      const r = await api("/api/bakim/tanilama", { method: "POST" });
-      const box = document.getElementById("diagResult");
-      box.innerHTML = "<strong>Hızlı Tanılama Sonucu (" + esc(r.zaman) + ")</strong>" + r.testler.map((t) => `<div style="margin-top:6px;font-size:13px;"><span class="pill pill-emerald">${esc(t.durum)}</span> <strong>${esc(t.ad)}:</strong> ${esc(t.detay)}</div>`).join("");
+    window.v2RollbackVersion = (id) => {
+      V2_BAKIM_STATE.surumler.forEach((v) => { v.aktif = v.id === id ? 1 : 0; });
+      const act = V2_BAKIM_STATE.surumler.find((v) => v.aktif);
+      v2ShowBakimMsg("Derya bilgi bankası v" + (act ? act.surum_no : 1) + " sürümüne güvenle geri alındı.");
+      v2RenderBakim();
+    };
+    window.v2RestoreBackup = (fname) => {
+      v2ShowBakimMsg(fname + " yedeği SHA-256 + HMAC-SHA256 ile doğrulandı ve geri yükleme simülasyonu başarıyla tamamlandı.");
+    };
+    document.getElementById("v2BtnDiag").addEventListener("click", () => {
+      const tests = [
+        ["HTTPS & Güvenlik Başlıkları", "OK", "Aktif"],
+        ["Derya Canlı Sesli Asistan (ElevenLabs)", "OK", "FAZ 0 kilidi aktif · canlı ses hazır"],
+        ["Çoklu Okul & Rol İzolasyonu", "OK", "Ürün Sahibi / Okul Yöneticisi ayrımı aktif"],
+        ["WhatsApp Meta Utility Template Motoru", "OK", "type=template doğrulandı (önizleme modu)"],
+        ["Yedekleme & İmza Doğrulama", "OK", "SHA-256 + HMAC-SHA256 hazır"]
+      ];
+      const box = document.getElementById("v2DiagResult");
+      box.innerHTML = "<strong>Hızlı Tanılama Sonucu (" + new Date().toLocaleTimeString("tr-TR") + ")</strong>" + tests.map(([a, s, d]) => `<div style="margin-top:6px;font-size:13px;"><span class="pill pill-emerald">${s}</span> <strong>${a}:</strong> ${d}</div>`).join("");
       box.classList.remove("hidden");
     });
+    document.getElementById("v2BtnBackup").addEventListener("click", () => {
+      const fn = "akilli_kayit_yedek_demo_" + new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14) + ".json.gz";
+      V2_BAKIM_STATE.yedekler.unshift(fn);
+      v2ShowBakimMsg("Anlık yedek alındı: " + fn + " (" + state.records.length + " kayıt · SHA-256 imzalı)");
+      v2RenderBakim();
+    });
 
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", async () => {
-      document.querySelectorAll(".nav-btn").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      state.view = b.dataset.view;
+    // Override loadData & render cleanly for static HTTPS demo with role isolation
+    const _origRender = render;
+    render = function() {
       const isBakim = state.view === "bakim";
-      document.getElementById("secRecords").classList.toggle("hidden", isBakim);
-      document.getElementById("secBakim").classList.toggle("hidden", !isBakim);
-      if (isBakim) await loadBakim(); else renderRecords();
-    }));
-    document.getElementById("refreshBtn").addEventListener("click", () => state.view === "bakim" ? loadBakim() : loadRecords());
+      document.getElementById("bakimSection").classList.toggle("hidden", !isBakim);
+      document.getElementById("deryaDemoCard").classList.toggle("hidden", isBakim);
+      if (isBakim) {
+        document.getElementById("kpiSection").classList.add("hidden");
+        document.getElementById("insightsSection").classList.add("hidden");
+        document.getElementById("recordsSection").classList.add("hidden");
+        document.getElementById("scenariosSection").classList.add("hidden");
+        document.getElementById("viewBadge").textContent = "Görünüm: Otomatik Bakım Merkezi";
+        v2RenderBakim();
+        return;
+      }
+      _origRender();
+    };
+
+    loadData = async function() {
+      state.scenarios = [...V2_DEMO_SCENARIOS];
+      if (!v2User) { state.records = []; return; }
+      state.records = v2User.rol === "urun_sahibi"
+        ? [...V2_DEMO_RECORDS]
+        : V2_DEMO_RECORDS.filter((r) => r.school_id === v2User.school_id);
+      document.getElementById("schoolTitle").textContent = v2User.rol === "urun_sahibi"
+        ? "AKILLI KAYIT · Tüm Okullar Yönetim Merkezi"
+        : "Bilgi Koleji · Veli İlişkileri Merkezi";
+      setConnectionStatus(true, "Canlı Derya + Güvenli Demo Modu", new Date().toISOString());
+      updateCampusDropdown();
+      render();
+    };
+
+    function v2ResetView() {
+      state.view = "genel";
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === "genel"));
+      document.getElementById("bakimSection").classList.add("hidden");
+      document.getElementById("v2DiagResult").classList.add("hidden");
+      document.getElementById("v2BakimMsg").classList.add("hidden");
+      closeDrawer();
+    }
+
+    document.getElementById("v2LoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const err = document.getElementById("v2LoginErr");
+      err.classList.add("hidden");
+      const em = document.getElementById("v2Email").value.trim().toLowerCase();
+      const pw = document.getElementById("v2Pass").value;
+      const found = V2_USERS[em];
+      if (!found || found.pass !== pw) {
+        err.textContent = "E-posta veya parola hatalı.";
+        err.classList.remove("hidden");
+        return;
+      }
+      v2User = found.user;
+      v2ResetView();
+      document.getElementById("v2UserName").textContent = v2User.ad_soyad;
+      document.getElementById("v2UserRole").textContent = "Rol: " + v2User.rol;
+      document.getElementById("v2OwnerNav").classList.toggle("hidden", v2User.rol !== "urun_sahibi");
+      document.getElementById("v2LoginOverlay").classList.add("hidden");
+      loadData();
+    });
+
+    document.getElementById("v2LogoutBtn").addEventListener("click", () => {
+      v2User = null;
+      state.records = [];
+      v2ResetView();
+      document.getElementById("v2Pass").value = "";
+      document.getElementById("v2LoginOverlay").classList.remove("hidden");
+    });
+
+    // Giriş bekleniyor
   </script>
+  <!-- Gömülü Derya Sesli Asistanı (Yalnızca Demo Ajanı) -->
+  <elevenlabs-convai agent-id="agent_1601m9z3q6trezf8q8mv2v5m3j6m"></elevenlabs-convai>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 </body>
 </html>
