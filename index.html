@@ -579,6 +579,7 @@
                 <span class="pill pill-emerald" style="font-size:11px;">Tek Ekran Demo Hazır</span>
                 <span class="pill pill-blue" style="font-size:11px;">30 dk Kesin Takvim</span>
                 <span class="pill pill-amber" style="font-size:11px;">WhatsApp: Önizleme Modu</span>
+                <span class="pill pill-rose" id="deryaQuotaBadge" style="font-size:11px;">Kota Koruması: Maks. 120 sn · Eşzamanlı 1 · Günlük ≤ 4 dk (Sunucu Kilitli)</span>
               </div>
             </div>
           </div>
@@ -587,6 +588,7 @@
             <button class="btn" id="liveSyncFastBtn" type="button">Canlı Akış: Kapalı</button>
           </div>
         </div>
+        <div id="deryaQuotaLockNotice" class="hidden" style="margin-top:12px;padding:10px 13px;border-radius:10px;background:#fffaeb;border:1px solid #fedf89;color:#b54708;font-size:12.5px;"><strong>Sesli Demo Kotası Doldu (Sunucu Koruması Aktif):</strong> Günlük sesli görüşme sınırına veya eşzamanlı çağrı limitine ulaşıldığı için Derya geçici olarak devre dışı bırakıldı. Yönetim paneli, kayıtlar, WhatsApp önizleme ve Otomatik Bakım Merkezi kesintisiz çalışmaya devam eder.</div>
       </section>
 
       <!-- KPI Cards -->
@@ -1418,7 +1420,7 @@
       const failCnt = V2_BAKIM_STATE.kuyruk.filter((q) => q.durum === "BASARISIZ").length;
       const bilesenler = [
         { ad: "HTTPS Bulut Panel (V2 Demo)", durum: "YEŞİL", ozet: "SSL aktif · tüm kayıtlar sentetik örnek veridir" },
-        { ad: "Derya Canlı Sesli Asistan (ElevenLabs)", durum: "YEŞİL", ozet: "Canlı ses aktif · FAZ 0 kilidi (ses kaydı kapalı, 7 gün saklama)" },
+        { ad: "Derya Canlı Sesli Asistan (ElevenLabs)", durum: "YEŞİL", ozet: "Sunucu kilitli: 120 sn/görüşme · eşzamanlı 1 · günlük maks. 2 görüşme (≤ 4 dk) · bursting kapalı · ses kaydı kapalı" },
         { ad: "Çoklu Okul İzolasyonu (RBAC / RLS)", durum: "YEŞİL", ozet: "Okul A ve Okul B verileri birbirinden izole" },
         { ad: "WhatsApp Meta Utility Template", durum: failCnt ? "SARI" : "YEŞİL", ozet: failCnt ? "Önizleme modu (1 bekleyen yeniden deneme)" : "Önizleme modu (tüm kuyruk temiz)" },
         { ad: "Yedekleme & Geri Yükleme", durum: "YEŞİL", ozet: V2_BAKIM_STATE.yedekler.length + " doğrulanmış yedek mevcut" }
@@ -1555,6 +1557,34 @@
       v2ResetView();
       document.getElementById("v2Pass").value = "";
       document.getElementById("v2LoginOverlay").classList.remove("hidden");
+    });
+
+    
+    // ElevenLabs Kota Koruması: Kota/limit hatasında yalnızca sesli asistanı devre dışı bırakır, panel çalışmaya devam eder
+    function disableVoiceAssistantForQuota(reasonText) {
+      const btn = document.getElementById("startDeryaDemoBtn");
+      const notice = document.getElementById("deryaQuotaLockNotice");
+      const badge = document.getElementById("deryaQuotaBadge");
+      const widget = document.querySelector("elevenlabs-convai");
+      if (btn) { btn.disabled = true; btn.textContent = "Sesli Demo Kotası Doldu"; btn.style.opacity = "0.55"; btn.style.cursor = "not-allowed"; }
+      if (badge) { badge.textContent = "Sesli Kota Doldu · Panel Aktif"; }
+      if (notice) {
+        if (reasonText) notice.innerHTML = "<strong>Sesli Demo Kotası Doldu (Sunucu Koruması Aktif):</strong> " + esc(reasonText) + " Yönetim paneli, kayıtlar, WhatsApp önizleme ve Otomatik Bakım Merkezi kesintisiz çalışmaya devam eder.";
+        notice.classList.remove("hidden");
+      }
+      if (widget) { widget.style.display = "none"; }
+    }
+    window.addEventListener("elevenlabs-convai:error", (ev) => {
+      const msg = JSON.stringify(ev && ev.detail || "").toLowerCase();
+      if (msg.includes("limit") || msg.includes("quota") || msg.includes("concurrency") || msg.includes("429") || msg.includes("exceeded")) {
+        disableVoiceAssistantForQuota("ElevenLabs sunucu kotası (günlük/eşzamanlı limit) dolduğu için sesli asistan durduruldu.");
+      }
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      const msg = String(ev && ev.reason || "").toLowerCase();
+      if (msg.includes("daily_limit") || msg.includes("concurrency_limit") || msg.includes("quota_exceeded")) {
+        disableVoiceAssistantForQuota("ElevenLabs sunucu kotası dolduğu için sesli asistan durduruldu.");
+      }
     });
 
     // Giriş bekleniyor
